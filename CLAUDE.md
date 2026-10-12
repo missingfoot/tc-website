@@ -16,7 +16,7 @@ Next.js (App Router) + Tailwind v4 rebuild of The Collective site from Figma (14
 - Font: Circular Std, self-hosted from `src/app/fonts/` via `next/font/local`. Only weights 450 (Book), 500, 700 and 900 exist, so use `font-normal` (renders Book 450), `font-medium`, `font-bold`, `font-black`, never `font-semibold`.
 
 ## Design rules
-- **Content blocks are left-aligned below `lg` (1024px)**: headings, body text and buttons. Desktop alignment follows the Figma (e.g. centred).
+- **Content blocks are left-aligned below `lg` (1024px)**: headings, body text and buttons. Desktop alignment follows the Figma (e.g. centred). Exception: confirmations with the big green tick (`SuccessCard`, the enquiry form's "Thank you") are centred at every width, like a popup.
 - Footer/CTA buttons in content blocks go full width below `lg`.
 - All buttons are 48px tall (`Button` has colour variants only), except in the header bar, which uses `compact` (40px) so the button sits evenly inside the floating pill.
 - Wrap block content in `Container` for the 1440px max width and standard gutters.

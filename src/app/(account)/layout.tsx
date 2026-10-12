@@ -5,7 +5,8 @@ import AccountHeader from "@/components/account/AccountHeader";
 export default function AccountLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <Nav logoLinksHome>
+      {/* AccountHeader brings the logo, as part of its "Back to site" link */}
+      <Nav logo={false}>
         <AccountHeader />
       </Nav>
       <main className="flex-1 bg-cream">

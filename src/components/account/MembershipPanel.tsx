@@ -117,11 +117,11 @@ export default function MembershipPanel({ directDebitUpdated = false }: { direct
         )}
         {!m.renewal.movingOut && (
           <div className="mt-6 flex flex-col gap-3 lg:flex-row">
-            <Button href={m.renewal.requested ? "/account/renewal" : "/account/renewal?choice=renew"} variant="dark" arrow className="w-full justify-center lg:w-auto">
+            <Button href={m.renewal.requested ? "/account/renewal" : "/account/renewal/renew"} variant="dark" arrow className="w-full justify-center lg:w-auto">
               {m.renewal.requested ? "View your renewal" : "Renew your membership"}
             </Button>
             {!m.renewal.requested && (
-              <Button href="/account/renewal?choice=leave" variant="outline" className="w-full justify-center lg:w-auto">
+              <Button href="/account/renewal/move-out" variant="outline" className="w-full justify-center lg:w-auto">
                 I’m moving out
               </Button>
             )}

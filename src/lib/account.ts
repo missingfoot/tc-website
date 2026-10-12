@@ -546,13 +546,6 @@ export function guarantorStatus(g: Guarantor | undefined, now = Date.now()): "no
   return now - new Date(g.invitedAt).getTime() > GUARANTOR_MS ? "verified" : "pending";
 }
 
-/** Adds or replaces their guarantor, which asks the new one to complete referencing. */
-export function saveGuarantor(details: Omit<Guarantor, "invitedAt">) {
-  const account = state.account;
-  if (!account) return;
-  save({ ...state, account: { ...account, guarantor: { ...details, invitedAt: new Date().toISOString() } } });
-}
-
 /** How long after check-in members can report problems with the condition report. */
 export const CONDITION_DAYS = 7;
 

@@ -24,7 +24,7 @@ const rooms = `${img}/rooms`;
 const events = `${img}/events`;
 
 export const canaryWharfTower: CircleImage = {
-  src: "/images/co-living/canary-wharf.jpg",
+  src: "/images/co-living/canary-wharf-tower-dusk.jpg",
   alt: "The Collective Canary Wharf tower at dusk",
 };
 

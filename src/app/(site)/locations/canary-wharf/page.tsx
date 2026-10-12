@@ -32,7 +32,7 @@ export default function CanaryWharf() {
       <Hero
         image={canaryWharfTower.src}
         imageAlt={canaryWharfTower.alt}
-        imagePosition="center 30%"
+        imagePosition="center 90%"
         eyebrow="East London"
         title="Canary Wharf"
         subtitle="Flexible length co-living. Stay for a night or longer."

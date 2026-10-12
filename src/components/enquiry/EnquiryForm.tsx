@@ -33,7 +33,7 @@ const copy = {
   },
   waitlist: {
     title: "Join the waitlist",
-    image: { src: "/images/co-living/canary-wharf.jpg", alt: "The Collective Canary Wharf tower" },
+    image: { src: "/images/co-living/canary-wharf-tower-dusk.jpg", alt: "The Collective Canary Wharf tower" },
   },
 };
 
@@ -108,7 +108,8 @@ export default function EnquiryForm({ kind, venue, referral, location }: Enquiry
 
         <div className="mt-10 lg:mt-20">
           {sent ? (
-            <div className="flex flex-col items-start gap-6">
+            // Centred like a confirmation popup, as SuccessCard
+            <div className="flex flex-col items-center gap-6 text-center">
               <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-sage/20 text-sage">
                 <Check strokeWidth={3} />
               </span>

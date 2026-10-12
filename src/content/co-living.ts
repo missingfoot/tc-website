@@ -39,7 +39,7 @@ export const coLivingLocations: LinkCard[] = [
   {
     title: "Canary Wharf",
     text: "East London, E14 · Opening soon, from £80 a night or £330 per week",
-    image: { src: `${img}/canary-wharf.jpg`, alt: "The Collective Canary Wharf tower", position: "bottom" },
+    image: { src: `${img}/canary-wharf-tower-dusk.jpg`, alt: "The Collective Canary Wharf tower", position: "center 90%" },
     cta: { label: "Explore Canary Wharf", href: "/locations/canary-wharf" },
   },
 ];

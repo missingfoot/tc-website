@@ -55,12 +55,16 @@ export default function AgreementPanel() {
 
   return (
     <div className="flex flex-col gap-6">
-      <BackLink href="/account/renewal">Back to your renewal</BackLink>
+      {/* Once signed the renewal's done, so back goes to the membership instead */}
+      {m.renewal.agreementSignedAt ? (
+        <BackLink href="/account">Back to your membership</BackLink>
+      ) : (
+        <BackLink href="/account/renewal">Back to your renewal</BackLink>
+      )}
 
       {m.renewal.agreementSignedAt && (
         <SuccessCard heading="Agreement signed">
-          You signed on {long.format(new Date(m.renewal.agreementSignedAt))}, so your renewal is confirmed. We’ve emailed you a copy, and your {m.renewal.bonus} is on its way as our
-          thank-you for staying.
+          You signed on {long.format(new Date(m.renewal.agreementSignedAt))}, so your renewal is confirmed. We’ve emailed you a copy, and your {m.renewal.bonus} is on its way.
         </SuccessCard>
       )}
 

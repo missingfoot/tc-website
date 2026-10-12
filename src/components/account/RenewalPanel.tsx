@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ComponentType, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type ComponentType, type FormEvent, type ReactNode } from "react";
 import Button from "@/components/ui/Button";
+import BackLink from "@/components/ui/BackLink";
 import Photo from "@/components/ui/Photo";
 import { sizes2x } from "@/lib/images";
 import Select from "@/components/ui/Select";
 import Checkbox from "@/components/ui/Checkbox";
 import InfoBox from "@/components/ui/InfoBox";
 import FaqAccordion from "@/components/ui/FaqAccordion";
-import { Bed, CalendarCheck, Check, Clock, CocktailGlass, DoorEntry, HandsHeart, HomeHeart, More, MoveOut, People, Renew, Sofa, TeamHeart } from "@/components/icons";
+import { ArrowRight, Bed, CalendarCheck, Check, Clock, CocktailGlass, DoorEntry, HandsHeart, HomeHeart, More, MoveOut, People, Renew, Sofa, TeamHeart } from "@/components/icons";
 import { Details } from "@/components/application/fields";
 import PaymentSchedule from "@/components/application/PaymentSchedule";
 import { formatMoney, paymentSchedule } from "@/lib/application";
@@ -122,16 +124,12 @@ function PlanCard({ heading, m, plan, schedule = false, status }: PlanCardProps)
   );
 }
 
-type Choice = "renew" | "leave";
-
 /**
- * Renewal tab: the deadline, then a choice between renewing and moving out, each revealing its
- * own form. `initialChoice` opens one straight away (e.g. the Membership tab's "I'm moving out").
+ * Renewal tab: the deadline, a link to each path (renewing or moving out, each its own page), and
+ * the membership's details. Once they've chosen, it shows where their renewal or move-out is up to.
  */
-export default function RenewalPanel({ initialChoice }: { initialChoice?: Choice }) {
+export default function RenewalPanel() {
   const account = useAccount()?.account;
-  const [months, setMonths] = useState(12);
-  const [choice, setChoice] = useState<Choice | undefined>(initialChoice);
   if (!account) return null;
   const m = account.membership;
 
@@ -149,37 +147,9 @@ export default function RenewalPanel({ initialChoice }: { initialChoice?: Choice
   if (m.renewal.movingOut) return <MovingOut m={m} />;
 
   const { checkOut, renewBy } = renewalDates(m);
-  const options = renewalOptions(m);
-  const chosen = options.find((o) => o.months === months) ?? options[0];
-  const currentStart = new Date(m.checkIn);
-
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    requestRenewal({
-      months: chosen.months,
-      monthlyPrice: chosen.monthlyPrice,
-      start: chosen.start.toISOString(),
-      end: chosen.end.toISOString(),
-      reasons: data.getAll("reasons").map(String),
-      comments: String(data.get("comments") ?? "").trim() || undefined,
-    });
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
-
-  const choices: { value: Choice; label: string; hint: string; icon: ComponentType<{ className?: string }> }[] = [
-    {
-      value: "renew",
-      label: "Renew my membership",
-      hint: "Stay on in your room",
-      icon: Renew,
-    },
-    {
-      value: "leave",
-      label: "I’m moving out",
-      hint: `Leave on ${short.format(checkOut)}`,
-      icon: MoveOut,
-    },
+  const paths: { href: string; label: string; hint: string; icon: ComponentType<{ className?: string }> }[] = [
+    { href: "/account/renewal/renew", label: "Renew my membership", hint: "Stay on in your room", icon: Renew },
+    { href: "/account/renewal/move-out", label: "I’m moving out", hint: `Leave on ${short.format(checkOut)}`, icon: MoveOut },
   ];
 
   return (
@@ -195,111 +165,152 @@ export default function RenewalPanel({ initialChoice }: { initialChoice?: Choice
           note={`Renew by ${long.format(renewBy)}`}
           passed="Renewal deadline passed"
         />
-        <ul className="mt-4 divide-y divide-ink/10">
+      </AccountCard>
+
+      <AccountCard heading="What would you like to do?">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {paths.map((path) => (
+            <li key={path.href}>
+              <Link href={path.href} className="flex h-full items-center gap-4 rounded-2xl border border-ink/15 bg-white p-5 text-ink transition hover:border-ink/40">
+                <path.icon className="shrink-0" />
+                <span className="flex flex-col">
+                  <span className="text-lg font-bold">{path.label}</span>
+                  <span className="mt-1 text-sm text-stone">{path.hint}</span>
+                </span>
+                <ArrowRight className="ml-auto shrink-0" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </AccountCard>
+
+      <AccountCard heading="Your membership details">
+        {/* The rows' own padding spaces the list, so it's pulled in to keep the card's edges even */}
+        <ul className="-mt-2 -mb-4 divide-y divide-ink/10">
           <Fact icon={Bed} label="Current contract" value={`${m.roomType} at ${m.building}`} />
           <Fact icon={CalendarCheck} label="Your membership ends" value={long.format(checkOut)} />
           <Fact icon={HandsHeart} label="Renewal bonus" value={m.renewal.bonus} />
           <Fact icon={DoorEntry} label="Secure your room, renew by" value={long.format(renewBy)} />
         </ul>
+        <Button href="/account" variant="outline" arrow className="mt-6 w-full justify-center lg:w-auto">
+          See your membership
+        </Button>
+      </AccountCard>
+    </div>
+  );
+}
+
+/**
+ * Sends anyone who can't (or already did) choose a path back to the Renewal tab, which shows where
+ * they're up to: including straight after confirming one. Returns the membership while it's open.
+ */
+function useOpenRenewal() {
+  const router = useRouter();
+  const state = useAccount();
+  const m = state?.account?.membership;
+  const open = m && !m.renewal.requested && !m.renewal.movingOut ? m : undefined;
+  useEffect(() => {
+    // Before the browser's storage is read, state is still undefined
+    if (state && !open) router.replace("/account/renewal");
+  }, [state, open, router]);
+  return open;
+}
+
+/** Renewing: the current and new memberships, how long for, why they're staying, then confirming. */
+export function RenewForm() {
+  const m = useOpenRenewal();
+  const [months, setMonths] = useState(12);
+  if (!m) return null;
+
+  const { checkOut } = renewalDates(m);
+  const options = renewalOptions(m);
+  const chosen = options.find((o) => o.months === months) ?? options[0];
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    requestRenewal({
+      months: chosen.months,
+      monthlyPrice: chosen.monthlyPrice,
+      start: chosen.start.toISOString(),
+      end: chosen.end.toISOString(),
+      reasons: data.getAll("reasons").map(String),
+      comments: String(data.get("comments") ?? "").trim() || undefined,
+    });
+  };
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-6">
+      <BackLink href="/account/renewal">Back to your renewal</BackLink>
+
+      <PlanCard heading="Your current membership" m={m} plan={{ months: m.months, start: new Date(m.checkIn), end: checkOut, monthlyPrice: m.monthlyPrice }} />
+
+      <AccountCard heading="How long would you like to stay?">
+        <label htmlFor="renewal-term" className="sr-only">
+          Length of your new membership
+        </label>
+        <Select
+          id="renewal-term"
+          value={String(months)}
+          onChange={(e) => setMonths(Number(e.target.value))}
+          options={options.map((o) => ({
+            value: String(o.months),
+            label: `${o.months} months: ${formatMoney(o.monthlyPrice)} a month`,
+          }))}
+        />
+        <InfoBox className="mt-4">
+          For less than three months, email{" "}
+          <a href={`mailto:${RENEWALS_EMAIL}`} className="font-medium text-ink underline underline-offset-4">
+            {RENEWALS_EMAIL}
+          </a>
+          .
+        </InfoBox>
       </AccountCard>
 
-      <AccountCard heading="What would you like to do?">
-        <div role="radiogroup" aria-label="Renew or move out" className="grid gap-3 sm:grid-cols-2">
-          {choices.map((c) => {
-            const selected = choice === c.value;
-            return (
-              <button
-                key={c.value}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => setChoice(c.value)}
-                className={`flex items-center gap-4 rounded-2xl border p-5 text-left transition ${
-                  selected ? "border-ink bg-ink text-white" : "border-ink/15 bg-white text-ink hover:border-ink/40"
-                }`}
-              >
-                <c.icon className="shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-lg font-bold">{c.label}</span>
-                  <span className={`mt-1 text-sm ${selected ? "text-white/70" : "text-stone"}`}>{c.hint}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      <PlanCard heading="Your new membership" m={m} plan={chosen} schedule />
+
+      <AccountCard heading="Why are you staying?" intro="Select as many as you like. It helps us keep doing what you love.">
+        <ReasonTiles reasons={reasons} name="reasons" legend="Why you want to renew" />
+
+        <label htmlFor="renewal-comments" className={`mt-8 block ${text.label}`}>
+          Anything else? (optional)
+        </label>
+        <textarea
+          id="renewal-comments"
+          name="comments"
+          rows={4}
+          placeholder="We love getting your feedback."
+          className="mt-2 w-full rounded-xl border border-ink/15 bg-white p-4 text-base text-ink placeholder:text-stone focus:border-ink focus:outline-none"
+        />
       </AccountCard>
 
-      {choice === "renew" && (
-        <form onSubmit={submit} className="flex flex-col gap-6">
-          <PlanCard
-            heading="Your current membership"
-            m={m}
-            plan={{
-              months: m.months,
-              start: currentStart,
-              end: checkOut,
-              monthlyPrice: m.monthlyPrice,
-            }}
-          />
+      <AccountCard heading="Confirm your renewal">
+        <FaqAccordion idPrefix="renewal-terms" initiallyOpen={[]} items={renewalTerms} />
+        <InfoBox className="mt-6">
+          By confirming, you’re asking to stay on for {chosen.months} months from {long.format(chosen.start)}, at {formatMoney(chosen.monthlyPrice)} a month.
+        </InfoBox>
+        <Checkbox required className="mt-6">
+          I’ve read and agree to the renewal terms and the{" "}
+          <Link href="/terms" className="font-medium underline underline-offset-4">
+            terms &amp; conditions
+          </Link>
+        </Checkbox>
+        <Button type="submit" variant="dark" className="mt-6 w-full justify-center lg:w-auto">
+          Confirm renewal
+        </Button>
+      </AccountCard>
+    </form>
+  );
+}
 
-          <AccountCard heading="How long would you like to stay?">
-            <label htmlFor="renewal-term" className="sr-only">
-              Length of your new membership
-            </label>
-            <Select
-              id="renewal-term"
-              value={String(months)}
-              onChange={(e) => setMonths(Number(e.target.value))}
-              options={options.map((o) => ({
-                value: String(o.months),
-                label: `${o.months} months: ${formatMoney(o.monthlyPrice)} a month`,
-              }))}
-            />
-            <InfoBox className="mt-4">
-              For less than three months, email{" "}
-              <a href={`mailto:${RENEWALS_EMAIL}`} className="font-medium text-ink underline underline-offset-4">
-                {RENEWALS_EMAIL}
-              </a>
-              .
-            </InfoBox>
-          </AccountCard>
-
-          <PlanCard heading="Your new membership" m={m} plan={chosen} schedule />
-
-          <AccountCard heading="Why are you staying?" intro="Select as many as you like. It helps us keep doing what you love.">
-            <ReasonTiles reasons={reasons} name="reasons" legend="Why you want to renew" />
-
-            <label htmlFor="renewal-comments" className={`mt-8 block ${text.label}`}>
-              Anything else? (optional)
-            </label>
-            <textarea
-              id="renewal-comments"
-              name="comments"
-              rows={4}
-              placeholder="We love getting your feedback."
-              className="mt-2 w-full rounded-xl border border-ink/15 bg-white p-4 text-base text-ink placeholder:text-stone focus:border-ink focus:outline-none"
-            />
-          </AccountCard>
-
-          <AccountCard heading="Confirm your renewal">
-            <FaqAccordion idPrefix="renewal-terms" initiallyOpen={[]} items={renewalTerms} />
-            <InfoBox className="mt-6">
-              By confirming, you’re asking to stay on for {chosen.months} months from {long.format(chosen.start)}, at {formatMoney(chosen.monthlyPrice)} a month.
-            </InfoBox>
-            <Checkbox required className="mt-6">
-              I’ve read and agree to the renewal terms and the{" "}
-              <Link href="/terms" className="font-medium underline underline-offset-4">
-                terms &amp; conditions
-              </Link>
-            </Checkbox>
-            <Button type="submit" variant="dark" className="mt-6 w-full justify-center lg:w-auto">
-              Confirm renewal
-            </Button>
-          </AccountCard>
-        </form>
-      )}
-
-      {choice === "leave" && <MoveOutForm checkOut={checkOut} />}
+/** Moving out: why they're leaving, then confirming. */
+export function MoveOutPanel() {
+  const m = useOpenRenewal();
+  if (!m) return null;
+  return (
+    <div className="flex flex-col gap-6">
+      <BackLink href="/account/renewal">Back to your renewal</BackLink>
+      <MoveOutForm checkOut={renewalDates(m).checkOut} />
     </div>
   );
 }
@@ -375,7 +386,7 @@ export function RenewalNextUp({ account, m, here }: { account: Account; m: Membe
           number={2}
           done={Boolean(m.renewal.agreementSignedAt)}
           title="Sign your membership agreement"
-          waiting={documents === "review" && !m.renewal.agreementSignedAt ? "Waiting for your documents to be checked" : undefined}
+          waiting={documents === "review" && !m.renewal.agreementSignedAt ? "Being checked" : undefined}
           action={here === "agreement" ? undefined : documents === "approved" && !m.renewal.agreementSignedAt ? { href: "/account/renewal/agreement", label: "Sign agreement" } : m.renewal.agreementSignedAt ? { href: "/account/renewal/agreement", label: "View agreement", outline: true } : undefined}
         >
           {m.renewal.agreementSignedAt ? "Signed, so your renewal is confirmed." : documents === "approved" ? "It’s ready for you to sign." : "You can sign as soon as we’ve checked your documents."}
@@ -397,12 +408,12 @@ function RenewalConfirmed({ account, m, request }: { account: Account; m: Member
     : documents === "approved"
       ? "Ready to sign"
       : documents === "review"
-        ? "Documents being checked"
+        ? "Being checked"
         : `Requested ${short.format(new Date(request.at))}`;
   return (
     <>
       <SuccessCard heading="Thanks for renewing">
-        We’ve emailed you a confirmation and we’re reviewing your renewal. We’ll be in touch with next steps as soon as we can. Any questions, email{" "}
+        We’ve emailed you a confirmation and we’re reviewing your renewal. Any questions, email{" "}
         <a href={`mailto:${RENEWALS_EMAIL}`} className="font-medium text-ink underline underline-offset-4">
           {RENEWALS_EMAIL}
         </a>

@@ -14,17 +14,18 @@ type NavProps = {
   links?: NavLink[];
   /**
    * Replaces the links and menu, e.g. a checkout's title and "Secure payment", so people stay on
-   * the page. The logo is then shown without a link for the same reason, unless `logoLinksHome`.
+   * the page. The logo is then shown without a link for the same reason.
    */
   children?: ReactNode;
-  logoLinksHome?: boolean;
+  /** With `children`: false when they bring their own logo (e.g. the account's, part of its "Back to site" link). */
+  logo?: boolean;
 };
 
 /**
  * Site header: transparent over the top of the page (so the first block should be a dark
  * Hero), then a floating dark pill once scrolled.
  */
-export default function Nav({ links = mainNav, children, logoLinksHome = false }: NavProps) {
+export default function Nav({ links = mainNav, children, logo = true }: NavProps) {
   return (
     <StickyHeader>
       {/* relative + isolate so the dock pill can sit behind the content (-z-10). On mobile the
@@ -33,7 +34,7 @@ export default function Nav({ links = mainNav, children, logoLinksHome = false }
         <HeaderDock />
         {children ? (
           <>
-            <Logo link={logoLinksHome} />
+            {logo && <Logo link={false} />}
             {children}
           </>
         ) : (

@@ -73,7 +73,7 @@ export default function DetailsPanel() {
 
       <EmailCard account={account} />
       {profile && <RightToRent profile={profile} />}
-      <GuarantorCard account={account} />
+      {account.guarantor && <GuarantorCard guarantor={account.guarantor} />}
       <PrivacyCard account={account} />
     </div>
   );
