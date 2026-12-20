@@ -13,7 +13,7 @@ export default function CarouselDots({ count, index, goTo, label = (i, n) => `Sh
   return (
     <div data-reveal className={`mt-6 flex justify-center lg:mt-12 ${className}`}>
       {Array.from({ length: count }, (_, i) => (
-        <button key={i} type="button" onClick={() => goTo(i)} aria-label={label(i + 1, count)} aria-current={i === index} className="p-2">
+        <button key={i} type="button" onClick={() => goTo(i)} aria-label={label(i + 1, count)} aria-current={i === index} className="px-1 py-2">
           <span className={`block size-2 rounded-full transition-colors ${i === index ? "bg-ink" : "bg-ink/15 hover:bg-ink/40"}`} />
         </button>
       ))}

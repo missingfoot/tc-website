@@ -64,7 +64,7 @@ export default function PhotoStrip({ images, label, floorPlan }: PhotoStripProps
               onClick={() => goTo(i)}
               aria-label={`Show ${floorPlan && i === count - 1 ? "the floor plan" : `photo ${i + 1} of ${images.length}`}`}
               aria-current={i === index}
-              className="p-2"
+              className="px-1 py-2"
             >
               <span className={`block size-2 rounded-full transition-colors ${i === index ? "bg-ink" : "bg-ink/15 hover:bg-ink/40"}`} />
             </button>
