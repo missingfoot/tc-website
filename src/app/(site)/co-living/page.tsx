@@ -30,7 +30,7 @@ export default function CoLiving() {
         video={{ label: "Watch video", url: coLivingVideo }}
       />
 
-      <Intro raised layout="stacked" heading="What is co-living?" cta={{ label: "Read more", href: "#faq" }}>
+      <Intro raised heading="What is co-living?" cta={{ label: "Read more", href: "#faq" }}>
         Co-living is a way of living in cities that is focused on community and convenience. Live as part of a
         community, sharing wonderfully designed spaces and inspiring events, with the comfort of being able to retreat
         to your own fully furnished private apartment at the end of the day. Everything you need to make the most of

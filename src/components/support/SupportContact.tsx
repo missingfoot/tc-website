@@ -6,7 +6,6 @@ import { site } from "@/config/site";
 export default function SupportContact() {
   return (
     <Intro
-      layout="stacked"
       heading="Can’t find what you need?"
       action={
         <div className="flex w-full flex-col gap-3 *:justify-center lg:w-auto lg:flex-row">

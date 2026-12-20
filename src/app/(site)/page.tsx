@@ -20,7 +20,7 @@ export default function Home() {
         video={{ label: "Watch video", url: coLivingVideo }}
       />
 
-      <Intro raised layout="stacked" heading="We're unlocking the world's greatest cities for the creative and ambitious" cta={{ label: "Read more", href: "/mission" }}>
+      <Intro raised heading="We're unlocking the world's greatest cities for the creative and ambitious" cta={{ label: "Read more", href: "/mission" }}>
         Our mission is simple: we want to build a world that’s more alive, more together and more collaborative. Our
         buildings are so much more than just bricks and mortar: they redefine the way people choose to live, work and
         play by providing unique shared environments that unlock inspiration and make every single day extraordinary. We

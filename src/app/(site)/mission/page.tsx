@@ -23,7 +23,7 @@ export default function Mission() {
         subtitle="Our mission is simple: to build a world that’s more alive, more together and more collaborative."
       />
 
-      <Intro raised layout="stacked" heading="We believe people are most alive when they are together">
+      <Intro raised heading="We believe people are most alive when they are together">
         We create better places for people to live, work and play. Our homes and workspaces are designed to inspire and
         bring people together, unlocking a new lifestyle for the curious and ambitious. We’re fiercely passionate about
         creating happy, inspired communities who think and live big. Our members live in beautifully designed private

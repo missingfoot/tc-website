@@ -22,7 +22,7 @@ export default function Faq() {
 
       <FaqDirectory raised topics={faqTopics} />
 
-      <Intro tone="cream" layout="stacked" heading="Still have a question?" action={<ContactButtons />}>
+      <Intro tone="cream" heading="Still have a question?" action={<ContactButtons />}>
         Our team is here to help. Give us a call or drop us an email, or book a tour and see it for yourself.
       </Intro>
 

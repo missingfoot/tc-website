@@ -45,7 +45,7 @@ export default function Press() {
         photoGroups={pressPhotos}
       />
 
-      <Intro layout="stacked" heading="Press enquiries" action={<Button href={`mailto:${site.pressEmail}`} variant="dark" arrow>Email the press team</Button>}>
+      <Intro heading="Press enquiries" action={<Button href={`mailto:${site.pressEmail}`} variant="dark" arrow>Email the press team</Button>}>
         For any press enquiries about us, our team, our properties or our programmes, email {site.pressEmail} and we’ll get back to you.
       </Intro>
     </>
