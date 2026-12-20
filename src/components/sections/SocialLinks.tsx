@@ -29,7 +29,7 @@ export default function SocialLinks({ heading, intro, links, cta, tone = "cream"
       <Container className="flex flex-col items-start lg:items-center">
         <SectionIntro heading={heading} intro={intro} />
 
-        <ul data-reveal className="mt-10 flex w-full justify-between gap-4 lg:w-auto lg:justify-center">
+        <ul data-reveal className="mt-10 flex w-full justify-between gap-2 lg:w-auto lg:gap-4 lg:justify-center">
           {links.map(({ platform, label, href }) => {
             const PlatformIcon = PLATFORM_ICONS[platform];
             const external = !href.startsWith("mailto:");
@@ -40,7 +40,7 @@ export default function SocialLinks({ heading, intro, links, cta, tone = "cream"
                   aria-label={label}
                   {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                   // Same hover as the white Button variant
-                  className={`group/button flex size-14 items-center justify-center rounded-xl bg-white text-ink hover:bg-cream-dark ${pressable}`}
+                  className={`group/button flex size-12 items-center min-[360px]:size-14 justify-center rounded-xl bg-white text-ink hover:bg-cream-dark ${pressable}`}
                 >
                   <PlatformIcon className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
                 </a>

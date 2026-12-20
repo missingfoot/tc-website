@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import CarouselDots from "@/components/ui/CarouselDots";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 
 type CarouselProps<T> = {
@@ -47,22 +48,7 @@ export default function Carousel<T>({ items, renderItem, getKey, label, dotLabel
         <li aria-hidden="true" className={`w-[calc(100%-18.75rem-2rem)] shrink-0 ${wide ? "lg:w-[calc(100%-28rem-2rem)]" : ""}`} />
       </ul>
 
-      {items.length > 1 && (
-        <div data-reveal className="mt-6 flex justify-center lg:mt-12">
-          {items.map((item, i) => (
-            <button
-              key={getKey(item, i)}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={dotLabel ? dotLabel(i + 1, items.length) : `Show slide ${i + 1} of ${items.length}`}
-              aria-current={i === index}
-              className="p-1.5"
-            >
-              <span className={`block size-2 rounded-full transition-colors ${i === index ? "bg-ink" : "bg-ink/15 hover:bg-ink/40"}`} />
-            </button>
-          ))}
-        </div>
-      )}
+      <CarouselDots count={items.length} index={index} goTo={goTo} label={dotLabel} />
     </>
   );
 }

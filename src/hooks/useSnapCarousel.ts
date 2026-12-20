@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
+// Presses already taken by a carousel, so one inside another (a card's photos, in a row of cards)
+// drags on its own
+const claimed = new WeakSet<Event>();
+
 /** Smooth-scrolls the carousel so slide `i` lines up with its left scroll padding. */
 function scrollToSlide(carousel: HTMLElement, i: number) {
   const slide = carousel.children[i] as HTMLElement | undefined;
@@ -64,7 +68,8 @@ export function useSnapCarousel(count: number) {
     // release the carousel glides to the nearest slide, or the next one in the drag direction.
     let drag: { x: number; left: number; start: number; active: boolean } | null = null;
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || claimed.has(e)) return;
+      claimed.add(e);
       drag = { x: e.clientX, left: carousel.scrollLeft, start: clamp(Math.round(carousel.scrollLeft / stride())), active: false };
     };
     const onMove = (e: PointerEvent) => {

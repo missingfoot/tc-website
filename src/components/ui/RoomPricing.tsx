@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { RoomPrice } from "@/lib/types";
-import { ChevronDown } from "@/components/icons";
+import Dropdown from "@/components/ui/Dropdown";
 
 type Unit = "week" | "month";
 
@@ -27,11 +27,11 @@ export function RoomPricingControl({ lengths }: { lengths: number[] }) {
   const { months, setMonths, unit, setUnit } = pricing;
 
   return (
-    // Desktop: the switch on the left, the length on the right, across the cards' width. Mobile: stacked,
-    // the length first
-    <div className="flex w-full flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between">
+    // The switch on the left, the length on the right. Desktop: two separate pills across the cards' width.
+    // Mobile: one slim white pill holding both, with a shadow so it stands out while it floats over the cards
+    <div className="flex w-full items-center justify-between max-md:rounded-full max-md:bg-white max-md:p-2 max-md:shadow-lg max-md:shadow-black/15 max-md:ring-1 max-md:ring-ink/5">
       {/* Weekly or monthly prices */}
-      <div role="radiogroup" aria-label="Show prices" className="flex h-12 w-full rounded-full bg-white p-1 md:w-auto">
+      <div role="radiogroup" aria-label="Show prices" className="flex h-10 rounded-full bg-white md:h-12 md:p-1">
         {(["week", "month"] as const).map((option) => (
           <button
             key={option}
@@ -39,34 +39,25 @@ export function RoomPricingControl({ lengths }: { lengths: number[] }) {
             role="radio"
             aria-checked={unit === option}
             onClick={() => setUnit(option)}
-            className={`min-w-28 flex-1 rounded-full px-5 text-base font-medium transition-colors ${unit === option ? "bg-ink text-white" : "text-ink hover:bg-cream"}`}
+            className={`flex-1 rounded-full px-2.5 min-[360px]:px-4 md:min-w-28 md:px-5 text-base font-medium transition-colors ${unit === option ? "bg-ink text-white" : "text-ink hover:bg-cream"}`}
           >
             {option === "week" ? "Weekly" : "Monthly"}
           </button>
         ))}
       </div>
 
-      {/* The label beside the dropdown, which fills the rest of the row on mobile */}
-      <div className="flex items-center gap-8">
-        <label htmlFor="room-length" className="text-base font-medium whitespace-nowrap text-ink">
+      {/* The label beside the dropdown on desktop; the dropdown has the same name for screen readers */}
+      <div className="flex items-center md:gap-8">
+        <span aria-hidden="true" className="text-base font-medium whitespace-nowrap text-ink max-md:hidden">
           Membership length
-        </label>
-        {/* A pill like the switch, rather than a form field */}
-        <div className="relative flex-1 md:flex-none">
-          <select
-            id="room-length"
-            value={months}
-            onChange={(e) => setMonths(Number(e.target.value))}
-            className="h-12 w-full cursor-pointer appearance-none rounded-full bg-white pr-12 pl-5 text-base font-medium text-ink"
-          >
-            {lengths.map((m) => (
-              <option key={m} value={m}>
-                {m} months
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink" />
-        </div>
+        </span>
+        <Dropdown
+          label="Membership length"
+          value={months}
+          options={lengths.map((m) => ({ value: m, label: `${m} months` }))}
+          onChange={setMonths}
+          className="h-10 bg-white pr-1 pl-2 min-[360px]:pr-2 min-[360px]:pl-3 md:h-12 md:gap-4 md:pr-4 md:pl-5"
+        />
       </div>
     </div>
   );
