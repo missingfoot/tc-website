@@ -8,8 +8,13 @@ import Button from "@/components/ui/Button";
 import { ArrowRight } from "@/components/icons";
 import { site } from "@/config/site";
 import { morePressUrl, pressInfo, pressLogos, pressNews, pressPhotos, pressQuotes } from "@/content/press";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Press" };
+export const metadata = pageMetadata({
+  title: "Press",
+  description: "News, coverage and everything you need to write about The Collective, including photos, logos and our press contact.",
+  image: "/images/press-kit/working/the-exchange-1.jpg",
+});
 
 export default function Press() {
   return (

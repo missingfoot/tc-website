@@ -6,7 +6,9 @@ import PostCard from "@/components/blog/PostCard";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
+import { site } from "@/config/site";
 import { authorPhoto, blogCategories, formatPostDate, getPosts, loadPost, postSlugs, toCard } from "@/lib/blog";
+import { defaultShareImage, openGraph, shareImage, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return postSlugs().map((slug) => ({ slug }));
@@ -17,16 +19,22 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { post } = await loadPost((await params).slug);
   return {
     title: post.title,
-    description: post.excerpt,
-    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date, images: post.cover ? [post.cover] : [] },
+    description: summary(post.excerpt),
+    openGraph: {
+      ...openGraph,
+      type: "article",
+      publishedTime: post.date,
+      authors: [post.author],
+      images: [{ url: shareImage(post.cover ?? defaultShareImage) }],
+    },
   };
 }
 
 // The post's plain elements (from Markdown), styled here so posts stay plain Markdown
 const prose = [
   "flex flex-col gap-6 text-lg leading-relaxed text-ink/80",
-  "[&_h2]:mt-6 [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:leading-heading [&_h2]:text-ink",
-  "[&_h3]:mt-4 [&_h3]:text-2xl [&_h3]:font-bold [&_h3]:leading-heading [&_h3]:text-ink",
+  "[&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-heading [&_h2]:text-ink",
+  "[&_h3]:mt-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-heading [&_h3]:text-ink",
   "[&_strong]:font-bold [&_strong]:text-ink",
   "[&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:opacity-70",
   // Pull quotes: big and bold, with a rule down the side
@@ -43,8 +51,22 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
   const others = (await getPosts()).filter((p) => p.slug !== post.slug);
   const more = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
 
+  // Tells search engines this is an article, who wrote it and when (schema.org)
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: summary(post.excerpt),
+    datePublished: post.date,
+    author: { "@type": "Person", name: post.author },
+    ...(post.cover && { image: site.url + post.cover }),
+    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+  };
+
   return (
     <>
+      {/* "<" is escaped so nothing in a post can close the script tag */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       {/* Dark band behind the site nav, which is white and transparent at the top of the page */}
       <div aria-hidden="true" className="h-24 bg-ink" />
       <Section>

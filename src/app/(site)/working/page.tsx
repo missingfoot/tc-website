@@ -10,8 +10,13 @@ import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import FloatingButton from "@/components/ui/FloatingButton";
 import { workingHowItWorks, workingIncluded, workingLocations, workingSpaces } from "@/content/working";
 import { oldOakPromos, socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Working" };
+export const metadata = pageMetadata({
+  title: "Co-working spaces in London",
+  description: "Collaborative, productive working spaces across London, with hot desks, private offices and a community to share them with.",
+  image: "/images/working/hero.jpg",
+});
 
 export default function Working() {
   return (

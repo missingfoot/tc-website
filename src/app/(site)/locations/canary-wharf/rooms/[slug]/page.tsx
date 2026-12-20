@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RoomDetail from "@/components/sections/RoomDetail";
 import { canaryWharfAbout, canaryWharfPromos, canaryWharfRoomDetails, canaryWharfRoomIncluded, canaryWharfRooms } from "@/content/canary-wharf";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return canaryWharfRoomDetails.map(({ slug }) => ({ slug }));
@@ -16,7 +17,8 @@ function findRoom(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/locations/canary-wharf/rooms/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${findRoom(slug).name} · Canary Wharf` };
+  const room = findRoom(slug);
+  return pageMetadata({ title: `${room.name} · Canary Wharf`, description: summary(room.about.join(" ")), image: room.photos[0].src ?? room.photos[0].thumb });
 }
 
 // Opening soon: the booking button joins the waitlist, with Canary Wharf chosen

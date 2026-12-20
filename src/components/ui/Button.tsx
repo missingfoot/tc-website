@@ -14,6 +14,8 @@ type ButtonProps = {
   arrow?: boolean;
   /** 40px instead of 48px: only for the header bar, where a full-size button crowds the pill. */
   compact?: boolean;
+  /** Makes the whole card it sits in clickable. The card needs `relative`, and nothing positioned between the two. */
+  stretched?: boolean;
   className?: string;
 } & (
   /** `newTab` opens the link in a new tab (e.g. a public page from the account area). */
@@ -40,14 +42,18 @@ const variants = {
  * just changes. Pressing shrinks the button slightly.
  */
 const wash =
-  "bg-linear-to-r from-34% to-transparent to-66% bg-[length:300%_100%] bg-right bg-no-repeat hover:bg-left [transition:scale_150ms,background-position_600ms_var(--ease-smooth)] motion-reduce:[transition:none] active:scale-97 motion-reduce:active:scale-100";
+  "bg-linear-to-r from-34% to-transparent to-66% bg-[length:300%_100%] bg-right bg-no-repeat hover:bg-left [transition:scale_150ms,background-position_600ms_var(--ease-smooth)] motion-reduce:[transition:none]";
+
+// Not on a stretched button: scaling it would pull its clickable area back in mid-click
+const press = "active:scale-97 motion-reduce:active:scale-100";
+const stretch = "after:absolute after:inset-0";
 
 /**
  * Pill button from the Figma. Always 48px tall. A link with `href` (add `download` for a file), a
  * button with `onClick`, or a form's submit button with `type="submit"`.
  */
-export default function Button({ children, variant = "light", arrow = false, compact = false, className = "", ...action }: ButtonProps) {
-  const classes = `group/button inline-flex ${compact ? "h-10 px-5" : "h-12 px-6"} items-center gap-2.5 rounded-full text-base font-bold leading-6 ${wash} ${variants[variant]} ${className}`;
+export default function Button({ children, variant = "light", arrow = false, compact = false, stretched = false, className = "", ...action }: ButtonProps) {
+  const classes = `group/button inline-flex ${compact ? "h-10 px-5" : "h-12 px-6"} items-center gap-2.5 rounded-full text-base font-bold leading-6 ${wash} ${stretched ? stretch : press} ${variants[variant]} ${className}`;
   const content = (
     <>
       {children}

@@ -42,6 +42,7 @@ export default function Gallery({ heading, intro, images, footer, tone = "cream"
         <ul
           ref={carouselRef}
           aria-label="Photos"
+          tabIndex={0} // so the arrow keys can scroll it
           data-reveal="image"
           className={`relative -mx-6 flex w-[calc(100%+3rem)] snap-x snap-mandatory scroll-px-6 gap-5 cursor-grab overflow-x-auto overscroll-x-contain px-6 select-none active:cursor-grabbing [scrollbar-width:none] md:-mx-12 md:w-[calc(100%+6rem)] md:scroll-px-12 md:px-12 lg:hidden [&::-webkit-scrollbar]:hidden ${heading ? "mt-10" : ""}`}
         >

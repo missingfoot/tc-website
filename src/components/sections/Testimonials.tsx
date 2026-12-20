@@ -34,10 +34,10 @@ export default function Testimonials({ heading, intro, testimonials, tone = "cre
           getKey={(t, i) => t.name + i}
           label="Resident videos"
           dotLabel={(i, n) => `Show resident ${i} of ${n}`}
-          slideClassName="group/card relative aspect-square overflow-hidden rounded-2xl bg-ink/10"
+          slideClassName="group/card relative isolate aspect-square overflow-hidden rounded-2xl bg-ink/10"
           renderItem={(t) => (
             <>
-              <div className={hoverZoom}>
+              <div className={`-z-10 ${hoverZoom}`}>
                 <Photo
                   src={t.image.src}
                   alt={t.image.alt}
@@ -48,10 +48,12 @@ export default function Testimonials({ heading, intro, testimonials, tone = "cre
                   style={{ objectPosition: t.image.position ?? "center" }}
                 />
               </div>
-              <Button variant="white" onClick={() => setPlaying(t)} className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <Play className="shrink-0 transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
-                Meet {t.name}
-              </Button>
+              <div className="flex size-full items-end justify-center pb-8">
+                <Button variant="white" stretched onClick={() => setPlaying(t)} className="whitespace-nowrap">
+                  <Play className="shrink-0 transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
+                  Meet {t.name}
+                </Button>
+              </div>
             </>
           )}
         />

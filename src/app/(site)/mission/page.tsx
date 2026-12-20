@@ -10,8 +10,13 @@ import SocialLinks from "@/components/sections/SocialLinks";
 import { coLivingPress } from "@/content/co-living";
 import { missionLeaders, missionProducts, missionPromos, missionTeamImages, missionValues } from "@/content/mission";
 import { socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Mission" };
+export const metadata = pageMetadata({
+  title: "Our mission",
+  description: "Our mission is simple: to build a world that’s more alive, more together and more collaborative. Meet The Collective.",
+  image: "/images/mission/hero-reception.jpg",
+});
 
 export default function Mission() {
   return (

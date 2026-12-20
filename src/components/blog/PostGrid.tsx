@@ -18,7 +18,7 @@ export default function PostGrid({ posts }: { posts: PostCardData[] }) {
       <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
           <li key={post.slug} data-reveal hidden={i >= shown}>
-            <PostCard post={post} />
+            <PostCard post={post} heading="h2" />
           </li>
         ))}
       </ul>

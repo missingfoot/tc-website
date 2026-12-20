@@ -36,6 +36,7 @@ export default function Carousel<T>({ items, renderItem, getKey, label, dotLabel
       <ul
         ref={ref}
         aria-label={label}
+        tabIndex={0} // so the arrow keys can scroll it
         data-reveal="children"
         className={`${roomy ? "mt-2 -mb-28 pt-8 pb-28 lg:mt-8" : "mt-10 lg:mt-16"} -mx-6 flex cursor-grab snap-x snap-mandatory scroll-px-6 gap-8 overflow-x-auto overflow-y-hidden overscroll-x-contain px-6 select-none active:cursor-grabbing [scrollbar-width:none] md:-mx-12 md:scroll-px-12 md:px-12 xl:[--g:max(12rem,calc((100vw-90rem)/2+12rem))] xl:-mx-(--g) xl:scroll-px-(--g) xl:px-(--g) [&::-webkit-scrollbar]:hidden`}
       >

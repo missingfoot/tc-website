@@ -12,13 +12,15 @@ type EnquiryButtonProps = {
   arrow?: boolean;
   /** Pre-selects this venue on the event enquiry form. */
   venue?: string;
+  /** Makes the whole card it sits in clickable (see Button). */
+  stretched?: boolean;
   className?: string;
 };
 
 /** A link to an enquiry page: "Apply now" (co-living), "Get a free day trial" (working), "Book a viewing" (serviced living) or "Make an enquiry" (event spaces). */
-export default function EnquiryButton({ kind, variant = "dark", arrow = true, venue, className = "" }: EnquiryButtonProps) {
+export default function EnquiryButton({ kind, variant = "dark", arrow = true, venue, stretched, className = "" }: EnquiryButtonProps) {
   return (
-    <Button href={venue ? `${enquiryPages[kind]}?venue=${venue}` : enquiryPages[kind]} variant={variant} arrow={arrow} className={className}>
+    <Button href={venue ? `${enquiryPages[kind]}?venue=${venue}` : enquiryPages[kind]} variant={variant} arrow={arrow} stretched={stretched} className={className}>
       {labels[kind]}
     </Button>
   );

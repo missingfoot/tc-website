@@ -3,8 +3,13 @@ import Intro from "@/components/sections/Intro";
 import Checklist from "@/components/sections/Checklist";
 import JobList from "@/components/sections/JobList";
 import { careersBenefits, jobs } from "@/content/careers";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Careers" };
+export const metadata = pageMetadata({
+  title: "Careers",
+  description: "Join the team changing the way people live in cities. See our open positions and what it’s like to work at The Collective.",
+  image: "/images/careers/team-laptop.jpg",
+});
 
 export default function Careers() {
   return (

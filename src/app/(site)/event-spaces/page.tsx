@@ -10,8 +10,13 @@ import FloatingButton from "@/components/ui/FloatingButton";
 import { bedfordVenues, eventsGallery, oldOakVenues } from "@/content/events";
 import { servicedPromos } from "@/content/serviced-living";
 import { socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Event Spaces" };
+export const metadata = pageMetadata({
+  title: "Event Spaces in London",
+  description: "Inspiring venues in central and west London for parties, talks, away days and screenings, with room for up to 225 guests.",
+  image: "/images/event-spaces/the-exchange/01-lounge.jpg",
+});
 
 export default function EventSpaces() {
   return (

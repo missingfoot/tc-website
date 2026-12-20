@@ -6,7 +6,7 @@ import { text } from "@/lib/styles";
 import PostGrid from "./PostGrid";
 
 // Each listing's title and line: the blog's own, or a category's
-const headers: Record<BlogCategory | "all", { title: string; subtitle: string }> = {
+export const blogHeaders: Record<BlogCategory | "all", { title: string; subtitle: string }> = {
   all: { title: "The Collective blog", subtitle: "Stories from our community, life in London, and news from The Collective." },
   news: { title: "News", subtitle: "The latest from The Collective: our buildings, projects and the company." },
   community: { title: "Community", subtitle: "Meet our members and hear what living and working with us is really like." },
@@ -21,7 +21,7 @@ const headers: Record<BlogCategory | "all", { title: string; subtitle: string }>
  */
 export default async function BlogIndex({ category }: { category?: BlogCategory }) {
   const posts = (await getPosts()).filter((p) => !category || p.category === category);
-  const header = headers[category ?? "all"];
+  const header = blogHeaders[category ?? "all"];
   const links = [{ href: "/blog", label: "All", current: !category }, ...Object.entries(blogCategories).map(([slug, label]) => ({ href: `/blog/category/${slug}`, label, current: slug === category }))];
 
   return (

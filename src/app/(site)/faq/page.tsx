@@ -7,8 +7,13 @@ import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import { site } from "@/config/site";
 import { faqTopics } from "@/content/faq";
 import { oldOakPromos } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "FAQ" };
+export const metadata = pageMetadata({
+  title: "Frequently asked questions",
+  description: "Everything you need to know about living at The Collective: rooms, bills, memberships, moving in and community life.",
+  image: "/images/old-oak/gallery/05-secret-garden.jpg",
+});
 
 export default function Faq() {
   return (

@@ -21,7 +21,7 @@ export default function DownloadCard({ heading, intro, file, image, tone = "whit
   return (
     <Section tone={tone}>
       <Container>
-        <div data-reveal className="group/card grid overflow-hidden rounded-2xl bg-cream lg:grid-cols-2">
+        <div data-reveal className="group/card relative grid overflow-hidden rounded-2xl bg-cream lg:grid-cols-2">
           <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:min-h-96">
             <div className={hoverZoom}>
               <Photo src={image.src} alt={image.alt} sizes={sizes2x(["(min-width: 1024px)", "50vw"], [null, "100vw"])} quality={90} className="object-cover" />
@@ -30,7 +30,7 @@ export default function DownloadCard({ heading, intro, file, image, tone = "whit
           <div className="flex flex-col items-start justify-center gap-6 p-8 lg:p-14">
             <h2 className={text.sectionHeading}>{heading}</h2>
             <p className={text.body}>{intro}</p>
-            <Button href={file.href} download variant="dark" className="w-full justify-center lg:w-auto">
+            <Button href={file.href} download stretched variant="dark" className="w-full justify-center lg:w-auto">
               <Download className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:translate-y-0.5" />
               {file.label}
             </Button>

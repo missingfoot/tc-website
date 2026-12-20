@@ -16,8 +16,13 @@ import FloatingButton from "@/components/ui/FloatingButton";
 import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import { Icon360 } from "@/components/icons";
 import { oldOakBenefitsImages, oldOakCommunityCards, oldOakGallery, oldOakRooms, oldOakPromos, oldOakReviews, oldOakTestimonials, socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Old Oak" };
+export const metadata = pageMetadata({
+  title: "Old Oak co-living, North London",
+  description: "Home to over 500 people, The Collective Old Oak pairs private rooms from £245 a week with shared spaces, events and all-inclusive bills.",
+  image: "/images/old-oak/hero.jpg",
+});
 
 export default function OldOak() {
   return (

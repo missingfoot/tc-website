@@ -7,8 +7,13 @@ import { site } from "@/config/site";
 import { acceleratorBubbles, moonshotsBubbles } from "@/content/foundation";
 import { socialLinks } from "@/content/old-oak";
 import { liveWorkPromos } from "@/content/promos";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Foundation" };
+export const metadata = pageMetadata({
+  title: "The Collective Foundation",
+  description: "Solving urban problems with a new generation of citizens: how The Collective Foundation supports people and ideas in our cities.",
+  image: "/images/foundation/accelerator-workshop.jpg",
+});
 
 export default function Foundation() {
   return (

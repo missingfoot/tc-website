@@ -73,10 +73,10 @@ const cardSizes = sizes2x(["(min-width: 1024px)", "354px"], ["(min-width: 768px)
 /** Kept short: the name and price share a row, and the features are plain icon rows. Slightly roomier from md. */
 function RoomCard({ room, ctaLabel }: { room: Room; ctaLabel: string }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+    <article className="relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-white">
       {room.photos && room.photos.length > 1 ? (
         // Flush with the card's top edge: the card's own rounding clips it
-        <CompactGallery images={room.photos} floorPlan={room.floorPlan} sizes={cardSizes} aspect="aspect-[7/5]" className="" />
+        <CompactGallery images={room.photos} floorPlan={room.floorPlan} sizes={cardSizes} aspect="aspect-[7/5]" className="z-10" href={room.href} />
       ) : (
         <div className="relative aspect-[7/5] overflow-hidden">
           <div className={hoverZoom}>
@@ -115,7 +115,7 @@ function RoomCard({ room, ctaLabel }: { room: Room; ctaLabel: string }) {
 
         {/* At the bottom, so the buttons line up across a row */}
         <div className="mt-auto pt-5 md:pt-8">
-          <Button href={room.href} variant="dark" arrow className="w-full justify-center">
+          <Button href={room.href} variant="dark" arrow stretched className="w-full justify-center">
             {ctaLabel}
           </Button>
         </div>

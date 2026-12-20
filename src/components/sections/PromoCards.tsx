@@ -53,9 +53,9 @@ function PromoCardItem({ card, shape }: { card: PromoCard; shape: string }) {
 
       <h2 className="text-3xl font-bold leading-heading tracking-tight text-white">{card.heading}</h2>
       {card.cta.enquiry ? (
-        <EnquiryButton kind={card.cta.enquiry} variant="light" className="w-full justify-center lg:w-auto lg:self-start" />
+        <EnquiryButton kind={card.cta.enquiry} variant="light" stretched className="w-full justify-center lg:w-auto lg:self-start" />
       ) : (
-        <Button href={card.cta.href} arrow className="w-full justify-center lg:w-auto lg:self-start">
+        <Button href={card.cta.href} arrow stretched className="w-full justify-center lg:w-auto lg:self-start">
           {card.cta.label}
         </Button>
       )}

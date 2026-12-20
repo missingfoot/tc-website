@@ -5,6 +5,7 @@ import FaqAccordion from "@/components/ui/FaqAccordion";
 import Section from "@/components/ui/Section";
 import SupportContact from "@/components/support/SupportContact";
 import { helpTopics } from "@/content/support";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -14,7 +15,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/support/[topic]">) {
   const { topic } = await params;
-  return { title: `${helpTopics.find((t) => t.slug === topic)?.title} · Member Support Hub` };
+  const found = helpTopics.find((t) => t.slug === topic);
+  if (!found) notFound();
+  return pageMetadata({
+    title: `${found.title} · Member Support Hub`,
+    description: summary(`${found.title} guides for members at The Collective Old Oak: ${found.articles.map((a) => a.question).join(", ")}`),
+  });
 }
 
 /** One topic's guides. ?article=<index> (from a guide's link on the hub) opens that guide. */

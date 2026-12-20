@@ -7,8 +7,12 @@ import SocialLinks from "@/components/sections/SocialLinks";
 import { acquire, colab, mobileApp, research } from "@/content/labs";
 import { liveWorkPromos } from "@/content/promos";
 import { socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Labs" };
+export const metadata = pageMetadata({
+  title: "Innovation Labs",
+  description: "The Collective Innovation Labs builds new technology that supports our ventures and helps shared living scale to cities around the world.",
+});
 
 export default function Labs() {
   return (

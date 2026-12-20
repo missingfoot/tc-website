@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import LocationDetail from "@/components/sections/LocationDetail";
 import { venues } from "@/content/events";
 import { servicedPromos } from "@/content/serviced-living";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return venues.map(({ slug }) => ({ slug }));
@@ -17,7 +18,8 @@ function findVenue(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/event-spaces/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${findVenue(slug).name} · Event Spaces` };
+  const { name, intro, image } = findVenue(slug);
+  return pageMetadata({ title: `${name} · Event Spaces`, description: summary(`${name}: ${intro.join(" ")}`), image: image.src });
 }
 
 export default async function EventVenue({ params }: PageProps<"/event-spaces/[slug]">) {

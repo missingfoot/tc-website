@@ -16,8 +16,13 @@ import {
   coLivingPromos, coLivingVideo,
 } from "@/content/co-living";
 import { oldOakGallery, oldOakTestimonials, socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Co-Living" };
+export const metadata = pageMetadata({
+  title: "Co-living in London",
+  description: "Private ensuite rooms and studios in London with shared kitchens, a gym, events and all your bills in one monthly payment.",
+  image: "/images/old-oak/promos/friends-chatting.jpg",
+});
 
 export default function CoLiving() {
   return (

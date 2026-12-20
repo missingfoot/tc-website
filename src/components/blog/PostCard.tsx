@@ -15,7 +15,7 @@ export type PostCardData = {
 };
 
 /** A blog post as a card: cover photo, category, title, author and date. The whole card is the link. */
-export default function PostCard({ post }: { post: PostCardData }) {
+export default function PostCard({ post, heading: Heading = "h3" }: { post: PostCardData; /** Its title's level: one below the heading the cards sit under. */ heading?: "h2" | "h3" }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-cream text-ink">
       <div className="relative aspect-video overflow-hidden bg-ink/10">
@@ -35,7 +35,7 @@ export default function PostCard({ post }: { post: PostCardData }) {
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="text-sm font-medium text-stone">{post.category}</p>
-        <h3 className="mt-2 text-2xl font-bold leading-heading group-hover/card:underline group-hover/card:underline-offset-4">{post.title}</h3>
+        <Heading className="mt-2 text-2xl font-bold leading-heading group-hover/card:underline group-hover/card:underline-offset-4">{post.title}</Heading>
         <p className="mt-auto pt-4 text-sm text-stone">
           {post.author} · {post.date}
         </p>

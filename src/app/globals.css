@@ -2,7 +2,8 @@
 
 @theme inline {
   --color-ink: #302925;
-  --color-stone: #807974;
+  /* Dark enough to read as body text on white and both creams (4.5:1, WCAG AA) */
+  --color-stone: #6a635e;
   --color-cream: #f0eee4;
   --color-cream-dark: #e6e3d5;
   /* Buttons on hover: a deeper cream and a lighter ink */

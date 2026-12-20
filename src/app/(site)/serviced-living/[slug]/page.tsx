@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocationDetail from "@/components/sections/LocationDetail";
 import { servicedLocationIncluded, servicedLocationPages, servicedPromos } from "@/content/serviced-living";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return servicedLocationPages.map(({ slug }) => ({ slug }));
@@ -16,7 +17,8 @@ function findLocation(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/serviced-living/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${findLocation(slug).name} · Serviced Living` };
+  const { name, intro, image } = findLocation(slug);
+  return pageMetadata({ title: `${name} · Serviced Living`, description: summary(`${name}: ${intro.join(" ")}`), image: image.src });
 }
 
 export default async function ServicedLivingLocation({ params }: PageProps<"/serviced-living/[slug]">) {

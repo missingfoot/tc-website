@@ -8,6 +8,13 @@ import PromoCards from "@/components/sections/PromoCards";
 import { homeMainLinks, homePress, homeWhatsNew } from "@/content/home";
 import { oldOakPromos, oldOakTestimonials, socialLinks } from "@/content/old-oak";
 import { coLivingVideo } from "@/content/co-living";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: { absolute: "The Collective | Co-living, working and events in London" },
+  description: "Co-living homes, co-working spaces and event venues across London, designed to bring people together. A new way to live, work and play.",
+  image: "/images/old-oak/benefits/shared-dinner.jpg",
+});
 
 export default function Home() {
   return (

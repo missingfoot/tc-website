@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import { Icon360 } from "@/components/icons";
 import { workingLocationIncluded, workingLocationPages } from "@/content/working";
 import { oldOakPromos } from "@/content/old-oak";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return workingLocationPages.map(({ slug }) => ({ slug }));
@@ -19,7 +20,8 @@ function findLocation(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/working/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: findLocation(slug).name };
+  const { name, intro, image } = findLocation(slug);
+  return pageMetadata({ title: `${name} · Co-working`, description: summary(`${name}: ${intro.join(" ")}`), image: image.src });
 }
 
 // TODO: link target for the 3D tour

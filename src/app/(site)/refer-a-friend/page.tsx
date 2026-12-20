@@ -7,8 +7,13 @@ import SectionIntro from "@/components/ui/SectionIntro";
 import GetLinkForm from "@/components/referrals/GetLinkForm";
 import { referralSteps, rewardRows } from "@/content/referrals";
 import { text } from "@/lib/styles";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Refer a friend" };
+export const metadata = pageMetadata({
+  title: "Refer a friend",
+  description: "Get up to £200 for every friend who moves in to The Collective. They get up to £200 off their rent too.",
+  image: "/images/referrals/two-friends.jpg",
+});
 
 export default function ReferAFriend() {
   return (

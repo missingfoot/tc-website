@@ -9,8 +9,13 @@ import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import FloatingButton from "@/components/ui/FloatingButton";
 import { servicedGallery, servicedIncluded, servicedLocations, servicedPromos } from "@/content/serviced-living";
 import { socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Serviced Living" };
+export const metadata = pageMetadata({
+  title: "Serviced apartments in London",
+  description: "Beautiful serviced apartments in the heart of London, with the bills, cleaning and hassle taken care of.",
+  image: "/images/serviced-living/notting-hill/01-studio.jpg",
+});
 
 export default function ServicedLiving() {
   return (

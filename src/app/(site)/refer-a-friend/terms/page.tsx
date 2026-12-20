@@ -1,7 +1,11 @@
 import LegalDocument from "@/components/sections/LegalDocument";
 import { referralTerms } from "@/content/referrals";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Referral terms and conditions" };
+export const metadata = pageMetadata({
+  title: "Referral terms and conditions",
+  description: "Who can refer a friend to The Collective, how the rewards work and when they’re paid.",
+});
 
 export default function ReferralTerms() {
   return (

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Let phones on the local network use the dev server (live reload, dev assets), e.g. testing
   // on an iPhone at http://192.168.1.x:3000. Dev only; has no effect on production builds.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],

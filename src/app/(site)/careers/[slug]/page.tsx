@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import JobList from "@/components/sections/JobList";
 import JobSpec from "@/components/sections/JobSpec";
 import { aboutTheCollective, jobs } from "@/content/careers";
+import { pageMetadata, summary } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return jobs.map(({ slug }) => ({ slug }));
@@ -17,7 +18,8 @@ function findJob(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/careers/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${findJob(slug).title} · Careers` };
+  const { title, location, about } = findJob(slug);
+  return pageMetadata({ title: `${title} · Careers`, description: summary(`${title}, ${location}. ${about.join(" ")}`) });
 }
 
 export default async function JobPage({ params }: PageProps<"/careers/[slug]">) {

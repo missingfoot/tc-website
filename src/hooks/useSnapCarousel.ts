@@ -93,7 +93,13 @@ export function useSnapCarousel(count: number) {
       // A short flick (15% of a slide) is enough to move one slide
       if (target === start && Math.abs(dx) > stride() * 0.15) target = clamp(start - Math.sign(dx));
       // The drag shouldn't also count as a click on whatever is under the pointer
-      carousel.addEventListener("click", (ev) => ev.stopPropagation(), { capture: true, once: true });
+      const ignore = (ev: MouseEvent) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      carousel.addEventListener("click", ignore, { capture: true, once: true });
+      // That click comes straight away, if at all: don't swallow the next real one
+      setTimeout(() => carousel.removeEventListener("click", ignore, { capture: true }), 50);
       carousel.releasePointerCapture(e.pointerId);
       programmaticScroll.current = true;
       setIndex(target);

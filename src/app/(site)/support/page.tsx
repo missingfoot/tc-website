@@ -3,8 +3,12 @@ import Section from "@/components/ui/Section";
 import SupportHub from "@/components/support/SupportHub";
 import SupportContact from "@/components/support/SupportContact";
 import { text } from "@/lib/styles";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Member Support Hub", description: "Guides to living at The Collective Old Oak, from house rules to parcels." };
+export const metadata = pageMetadata({
+  title: "Member Support Hub",
+  description: "Guides to living at The Collective Old Oak, from house rules and your room to parcels, events and who to contact.",
+});
 
 /** The Member Support Hub: guides for members, open to anyone (like the old Zendesk help centre). */
 export default function SupportHubPage() {

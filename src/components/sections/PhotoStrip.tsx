@@ -30,6 +30,7 @@ export default function PhotoStrip({ images, label, floorPlan }: PhotoStripProps
       <ul
         ref={ref}
         aria-label={label}
+        tabIndex={0} // so the arrow keys can scroll it
         className="flex cursor-grab snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto p-4 overscroll-x-contain select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image) => (
@@ -63,7 +64,7 @@ export default function PhotoStrip({ images, label, floorPlan }: PhotoStripProps
               onClick={() => goTo(i)}
               aria-label={`Show ${floorPlan && i === count - 1 ? "the floor plan" : `photo ${i + 1} of ${images.length}`}`}
               aria-current={i === index}
-              className="p-1.5"
+              className="p-2"
             >
               <span className={`block size-2 rounded-full transition-colors ${i === index ? "bg-ink" : "bg-ink/15 hover:bg-ink/40"}`} />
             </button>

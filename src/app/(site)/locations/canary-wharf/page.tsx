@@ -16,8 +16,13 @@ import {
   canaryWharfRooms, canaryWharfTower, canaryWharfTravelModes, canaryWharfWaitlist,
 } from "@/content/canary-wharf";
 import { socialLinks } from "@/content/old-oak";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Canary Wharf" };
+export const metadata = pageMetadata({
+  title: "Canary Wharf co-living, East London",
+  description: "Flexible co-living in Canary Wharf: furnished studios with a rooftop pool, gym and events. Stay for a night or up to 12 months.",
+  image: "/images/co-living/canary-wharf-tower-dusk.jpg",
+});
 
 // Opening soon: every button joins the waitlist with Canary Wharf chosen.
 const waitlist = (variant: "light" | "dark") => (
