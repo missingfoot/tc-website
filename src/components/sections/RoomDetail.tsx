@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import StickyBar from "@/components/ui/StickyBar";
 import Container from "@/components/ui/Container";
 import FeatureList from "@/components/ui/FeatureList";
+import FloorPlanViewer from "@/components/ui/FloorPlanViewer";
 import RoomBooking from "@/components/ui/RoomBooking";
 import Section from "@/components/ui/Section";
 import VideoButton from "@/components/ui/VideoButton";
@@ -86,6 +87,12 @@ export default function RoomDetail({ room, cta, ctaFields, included, about, prom
             <Block heading="About the room">
               <Paragraphs items={room.about} />
             </Block>
+
+            {room.floorPlan && (
+              <Block heading="Floor plan">
+                <FloorPlanViewer plan={room.floorPlan} />
+              </Block>
+            )}
 
             <Block heading="What’s included">
               <FeatureList items={included} twoColumn />

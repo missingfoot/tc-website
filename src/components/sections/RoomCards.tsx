@@ -22,7 +22,7 @@ type RoomCardsProps = {
 };
 
 /**
- * Section heading and intro, then a card per room type or location: photo, name, price, feature tiles
+ * Section heading and intro, then a card per room type or location: photo, name, price, features
  * and a link. Three to a row on desktop; more than three scroll sideways on one line.
  */
 export default function RoomCards({ heading, intro, rooms, ctaLabel = "View Room", tone = "cream" }: RoomCardsProps) {
@@ -70,10 +70,10 @@ export default function RoomCards({ heading, intro, rooms, ctaLabel = "View Room
 
 const cardSizes = sizes2x(["(min-width: 1024px)", "354px"], ["(min-width: 768px)", "50vw"], [null, "100vw"]);
 
-/** Mobile keeps the card short: the name and price share a row, and the features are plain icon rows rather than tiles. */
+/** Kept short: the name and price share a row, and the features are plain icon rows. Slightly roomier from md. */
 function RoomCard({ room, ctaLabel }: { room: Room; ctaLabel: string }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white md:text-center">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
       {room.photos && room.photos.length > 1 ? (
         // Flush with the card's top edge: the card's own rounding clips it
         <CompactGallery images={room.photos} floorPlan={room.floorPlan} sizes={cardSizes} aspect="aspect-[7/5]" className="" />
@@ -92,44 +92,34 @@ function RoomCard({ room, ctaLabel }: { room: Room; ctaLabel: string }) {
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-5 md:items-center md:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:flex-col md:gap-4">
+      <div className="flex flex-1 flex-col p-5 md:py-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-xl font-medium text-ink md:text-2xl">{room.name}</h3>
+            <h3 className="text-xl font-medium text-ink">{room.name}</h3>
             {room.subtitle && <p className="mt-1 text-sm text-stone">{room.subtitle}</p>}
           </div>
-          <Pill className="max-md:px-3 max-md:text-sm">{room.prices ? <RoomPriceLabel prices={room.prices} fallback={room.price} /> : room.price}</Pill>
+          <Pill className="px-3 text-sm">{room.prices ? <RoomPriceLabel prices={room.prices} fallback={room.price} /> : room.price}</Pill>
         </div>
 
-        <ul className="mt-4 grid w-full grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-4 md:mt-8 md:gap-5 md:border-0 md:pt-0">
+        <ul className="mt-4 grid w-full grid-cols-2 gap-x-3 gap-y-3 border-t border-ink/10 pt-4 md:mt-6 md:gap-y-5 md:pt-6">
           {room.features.map(({ icon, label }) => {
             const FeatureIcon = icon;
             return (
-              <li key={label} className="flex items-center gap-3 md:flex-col md:gap-2 md:rounded-2xl md:bg-cream/40 md:px-2 md:py-5">
+              <li key={label} className="flex items-center gap-2">
                 <FeatureIcon className="text-ink" />
-                <span className="text-sm leading-tight text-stone">{twoLines(label)}</span>
+                <span className="text-sm leading-tight text-stone">{label}</span>
               </li>
             );
           })}
         </ul>
 
-        <Button href={room.href} variant="dark" arrow className="mt-5 w-full md:mt-8 justify-center">
-          {ctaLabel}
-        </Button>
+        {/* At the bottom, so the buttons line up across a row */}
+        <div className="mt-auto pt-5 md:pt-8">
+          <Button href={room.href} variant="dark" arrow className="w-full justify-center">
+            {ctaLabel}
+          </Button>
+        </div>
       </div>
     </article>
-  );
-}
-
-/** Breaks a label before its last word, as in the design: "Private / Bathroom", "11.6 Square / Metres". */
-function twoLines(label: string) {
-  const i = label.lastIndexOf(" ");
-  if (i === -1) return label;
-  return (
-    <>
-      {label.slice(0, i)}
-      <br />
-      {label.slice(i + 1)}
-    </>
   );
 }

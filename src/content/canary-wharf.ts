@@ -5,7 +5,7 @@ import type { FeatureGroup } from "@/components/sections/FeatureGroups";
 import type { FaqItem } from "@/components/sections/Faq";
 import { directionsUrl, mapEmbedUrl } from "@/content/directions";
 import { oldOakPromos } from "@/content/old-oak";
-import type { CircleImage, GalleryImage, PromoCard, Room, RoomDetails, RoomPrice, TravelMode } from "@/lib/types";
+import type { CircleImage, FloorPlan, GalleryImage, PromoCard, Room, RoomDetails, RoomPrice, TravelMode } from "@/lib/types";
 
 // The Collective Canary Wharf: opening soon on this site, so every button joins the waitlist. Facts
 // (rooms, sizes, prices, amenities) are from the archived 2019–20 location page and the opening
@@ -194,7 +194,7 @@ const roomMedia = Object.fromEntries(
     room.slug,
     {
       photos: room.photos.map(([file, alt]): GalleryImage => ({ src: `${rooms}/${room.slug}/${file}.jpg`, thumb: `${rooms}/${room.slug}/thumbs/${file}.jpg`, alt })),
-      floorPlan: { src: `${img}/floor-plans/${room.slug}.webp`, alt: room.floorPlan } as CircleImage,
+      floorPlan: { src: `${img}/floor-plans/${room.slug}.webp`, alt: room.floorPlan, wide: true } as FloorPlan,
     },
   ]),
 );

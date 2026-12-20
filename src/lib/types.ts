@@ -41,6 +41,11 @@ export type CircleImage = {
   position?: ImagePosition;
 };
 
+/** A room's floor plan drawing, on white. */
+export type FloorPlan = CircleImage & {
+  /** The drawing is wide, with blank space above and below it that can be trimmed. */
+  wide?: boolean;
+};
 
 /** A room's price for one membership length, in whole pounds. */
 export type RoomPrice = { months: number; weekly: number; monthly: number };
@@ -56,7 +61,7 @@ export type Room = {
   /** Several photos: shown as a swipeable gallery in place of `image`. */
   photos?: GalleryImage[];
   /** A floor plan drawing: the gallery's last slide. */
-  floorPlan?: CircleImage;
+  floorPlan?: FloorPlan;
   /** Prices by membership length: the cards then get a length picker and weekly/monthly switch, and `price` is the fallback. */
   prices?: RoomPrice[];
   /** Shown as a 2 × 2 grid of icon tiles. */
@@ -151,7 +156,7 @@ export type RoomDetails = {
   features: { icon: ComponentType<{ className?: string }>; label: string }[];
   about: string[];
   /** Floor plan drawing. The section is left out until there is one. */
-  floorPlan?: CircleImage;
+  floorPlan?: FloorPlan;
   booking: {
     moveIn: string;
     /** Left out when it isn't known. */
