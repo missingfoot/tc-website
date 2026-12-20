@@ -5,6 +5,9 @@
   --color-stone: #807974;
   --color-cream: #f0eee4;
   --color-cream-dark: #e6e3d5;
+  /* Buttons on hover: a deeper cream and a lighter ink */
+  --color-cream-deep: #d8d3bf;
+  --color-ink-soft: #594d46;
   --color-ash: #aaaaaa;
   --color-sage: #6f8f62;
   /* Search matches, like a browser's find-in-page */
@@ -12,6 +15,13 @@
   /* Needs attention, e.g. an unread reply */
   --color-alert: #f2542d;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Hero text rising into place as the page opens; stagger the lines with [--rise-delay:100ms] */
+  --animate-rise: reveal-rise 0.8s var(--ease-smooth) var(--rise-delay, 0ms) backwards;
+  /* Hero photo settling as the page opens. No fade, so it still draws as soon as it arrives */
+  --animate-settle: reveal-settle 1.2s var(--ease-smooth) backwards;
+  /* A card lifted off the page, lit from the top left: a tight edge, a mid shadow, and a wide soft
+     one thrown further down and to the right */
+  --shadow-lifted: 2px 3px 4px rgb(48 41 37 / 0.06), 12px 24px 28px -8px rgb(48 41 37 / 0.12), 30px 64px 60px -16px rgb(48 41 37 / 0.24);
   /* Line height for large headings (titles, section headings) */
   --leading-heading: 1.1;
   --font-sans: var(--font-circular), ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +38,18 @@
 body {
   background: #ffffff;
   color: var(--color-ink);
+}
+
+/* Tailwind leaves buttons and dropdowns with the arrow cursor: give everything clickable the pointer,
+   like links. In the base layer, so a cursor-* class still wins. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  input:is([type="checkbox"], [type="radio"], [type="file"]):not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Labs hero: the rocket flies in from the bottom left along one smooth curve (heading right at
@@ -111,6 +133,34 @@ body {
   25% { transform: translate(3px, -7px) scale(1.015); }
   50% { transform: translate(-2px, -11px) scale(0.99); }
   75% { transform: translate(-4px, -4px) scale(1.01); }
+}
+
+/* Blocks revealed as they're scrolled to (data-reveal, see ScrollReveal). These animate `transform`,
+   which Tailwind's translate-* and scale-* utilities don't use, so the two never clash. */
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes reveal-image {
+  from { opacity: 0; transform: scale(1.035); }
+}
+@keyframes reveal-settle {
+  from { transform: scale(1.05); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="waiting"] {
+    opacity: 0;
+  }
+  [data-reveal-state="in"] {
+    animation: reveal-rise 0.8s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal="image"][data-reveal-state="in"] {
+    animation-name: reveal-image;
+    animation-duration: 1.1s;
+  }
+  /* A card's photo settles inside its frame as the card rises */
+  [data-reveal-state="in"]:not([data-reveal="image"]) [data-photo] {
+    animation: reveal-settle 1.2s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+  }
 }
 
 /* Printing a letter, statement or receipt from the account (PrintableDocument): only the document prints */

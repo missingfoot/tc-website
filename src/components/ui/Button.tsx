@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/icons";
-import { pressable } from "@/lib/styles";
 import AnchorLink from "@/components/ui/AnchorLink";
 
 type ButtonProps = {
@@ -27,23 +26,32 @@ type ButtonProps = {
 );
 
 const variants = {
-  light: "bg-cream text-ink hover:bg-cream-dark",
-  dark: "bg-ink text-white hover:bg-ink/85",
-  white: "bg-white text-ink hover:bg-cream-dark",
-  glass: "bg-white/10 text-white hover:bg-white/20",
-  outline: "border border-ink/15 bg-white text-ink hover:bg-cream",
+  light: "bg-cream text-ink from-cream-deep",
+  dark: "bg-ink text-white from-ink-soft",
+  white: "bg-white text-ink from-cream-dark",
+  glass: "bg-white/10 text-white from-white/15",
+  outline: "border border-ink/15 bg-white text-ink from-cream",
 };
+
+/**
+ * On hover the variant's deeper tone (its from- colour) washes in from the left behind a soft,
+ * feathered edge, and melts back out on leaving. It's a background three times the button's width
+ * (solid, then a button-wide fade, then clear) that slides across. With reduced motion the colour
+ * just changes. Pressing shrinks the button slightly.
+ */
+const wash =
+  "bg-linear-to-r from-34% to-transparent to-66% bg-[length:300%_100%] bg-right bg-no-repeat hover:bg-left [transition:scale_150ms,background-position_600ms_var(--ease-smooth)] motion-reduce:[transition:none] active:scale-97 motion-reduce:active:scale-100";
 
 /**
  * Pill button from the Figma. Always 48px tall. A link with `href` (add `download` for a file), a
  * button with `onClick`, or a form's submit button with `type="submit"`.
  */
 export default function Button({ children, variant = "light", arrow = false, compact = false, className = "", ...action }: ButtonProps) {
-  const classes = `inline-flex ${compact ? "h-10 px-5" : "h-12 px-6"} items-center gap-2.5 rounded-full text-base font-bold leading-6 ${pressable} ${variants[variant]} ${className}`;
+  const classes = `group/button inline-flex ${compact ? "h-10 px-5" : "h-12 px-6"} items-center gap-2.5 rounded-full text-base font-bold leading-6 ${wash} ${variants[variant]} ${className}`;
   const content = (
     <>
       {children}
-      {arrow && <ArrowRight />}
+      {arrow && <ArrowRight className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:translate-x-1" />}
     </>
   );
   // In-page anchors aren't <Link>s: it ignores a second click on the hash the URL already has, so

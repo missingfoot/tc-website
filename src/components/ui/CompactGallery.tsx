@@ -5,6 +5,7 @@ import type { CircleImage, GalleryImage } from "@/lib/types";
 import ArrowButton from "@/components/ui/ArrowButton";
 import ProgressiveImage from "@/components/ui/ProgressiveImage";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
+import { hoverZoom } from "@/lib/styles";
 
 type CompactGalleryProps = {
   images: GalleryImage[];
@@ -34,8 +35,10 @@ export default function CompactGallery({ images, floorPlan, sizes, aspect = "asp
         className="flex h-full snap-x snap-mandatory cursor-grab overflow-x-auto overscroll-x-contain select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image, i) => (
-          <li key={image.thumb} aria-hidden={i !== index} className="relative h-full w-full shrink-0 snap-start">
-            <ProgressiveImage src={image.src} placeholder={image.thumb} alt={image.alt} position={image.position} sizes={sizes} />
+          <li key={image.thumb} aria-hidden={i !== index} className="relative h-full w-full shrink-0 snap-start overflow-hidden">
+            <div className={hoverZoom}>
+              <ProgressiveImage src={image.src} placeholder={image.thumb} alt={image.alt} position={image.position} sizes={sizes} />
+            </div>
           </li>
         ))}
         {floorPlan && (

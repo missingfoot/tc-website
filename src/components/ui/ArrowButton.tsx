@@ -16,9 +16,13 @@ export default function ArrowButton({ direction, onClick, label, className = "" 
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-white hover:bg-ink/85 ${pressable} ${className}`}
+      className={`group/button flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-white hover:bg-ink/85 ${pressable} ${className}`}
     >
-      {direction === "left" ? <ArrowLeft /> : <ArrowRight />}
+      {direction === "left" ? (
+        <ArrowLeft className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:-translate-x-0.5" />
+      ) : (
+        <ArrowRight className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:translate-x-0.5" />
+      )}
     </button>
   );
 }

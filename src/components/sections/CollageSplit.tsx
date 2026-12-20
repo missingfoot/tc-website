@@ -52,19 +52,19 @@ export default function CollageSplit({ heading, children, images, cta, side = "l
         {/* Desktop: the collage spans all rows beside the text. Text sits above the collage (z-10)
             so a hovered photo's rings can pass underneath it. */}
         <div className={`grid grid-cols-1 lg:grid-rows-[auto_auto_1fr] lg:justify-between lg:gap-x-16 ${layout.grid}`}>
-          <h2 className={`relative z-10 ${text.sectionHeading} ${layout.text} lg:row-start-1 lg:pt-20`}>
+          <h2 data-reveal className={`relative z-10 ${text.sectionHeading} ${layout.text} lg:row-start-1 lg:pt-20`}>
             {heading}
           </h2>
-          <div className={`relative z-10 mt-8 ${layout.text} lg:row-start-2 ${bodyText}`}>{first}</div>
+          <div data-reveal className={`relative z-10 mt-8 ${layout.text} lg:row-start-2 ${bodyText}`}>{first}</div>
 
           {/* Below lg, shift left 6.8%: at rest the circles' group sits right of the box centre (as
               in the desktop design), which crowds the right edge on phones */}
-          <div className={`mx-auto mt-10 mb-8 w-5/6 max-w-104 max-lg:-translate-x-[6.8%] ${layout.collage} lg:row-span-3 lg:row-start-1 lg:my-0 lg:w-full`}>
+          <div data-reveal="image" className={`mx-auto mt-10 mb-8 w-5/6 max-w-104 max-lg:-translate-x-[6.8%] ${layout.collage} lg:row-span-3 lg:row-start-1 lg:my-0 lg:w-full`}>
             <CircleCollage images={images} tone={tone} />
           </div>
 
           {(rest.length > 0 || cta) && (
-            <div className={`relative z-10 ${layout.text} lg:row-start-3 lg:mt-6 ${bodyText}`}>
+            <div data-reveal className={`relative z-10 ${layout.text} lg:row-start-3 lg:mt-6 ${bodyText}`}>
               {rest}
               {cta && (
                 <Button href={cta.href} className="mt-2 w-full justify-center lg:w-auto lg:self-start">

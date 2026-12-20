@@ -19,7 +19,7 @@ export default function VideoButton({ label, video, variant = "light", className
   return (
     <>
       <Button variant={variant} onClick={() => setOpen(true)} className={className}>
-        <Play className="shrink-0" />
+        <Play className="shrink-0 transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
         {label}
       </Button>
       <VideoModal video={open ? video : null} title={label} onClose={() => setOpen(false)} />

@@ -5,6 +5,7 @@ import type { CircleImage, GalleryImage } from "@/lib/types";
 import ProgressiveImage from "@/components/ui/ProgressiveImage";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 type PhotoStripProps = {
   images: GalleryImage[];
@@ -32,14 +33,16 @@ export default function PhotoStrip({ images, label, floorPlan }: PhotoStripProps
         className="flex cursor-grab snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto p-4 overscroll-x-contain select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image) => (
-          <li key={image.thumb} className="relative aspect-[6/5] w-[85vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink/10 md:w-[55vw] lg:w-[42rem]">
-            <ProgressiveImage
-              src={image.src}
-              placeholder={image.thumb}
-              alt={image.alt}
-              position={image.position}
-              sizes={sizes2x(["(min-width: 1024px)", "42rem"], ["(min-width: 768px)", "55vw"], [null, "85vw"])}
-            />
+          <li key={image.thumb} className="group/card relative aspect-[6/5] w-[85vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink/10 md:w-[55vw] lg:w-[42rem]">
+            <div className={hoverZoom}>
+              <ProgressiveImage
+                src={image.src}
+                placeholder={image.thumb}
+                alt={image.alt}
+                position={image.position}
+                sizes={sizes2x(["(min-width: 1024px)", "42rem"], ["(min-width: 768px)", "55vw"], [null, "85vw"])}
+              />
+            </div>
           </li>
         ))}
         {floorPlan && (

@@ -44,25 +44,27 @@ export default function ProductShowcase({ product, side = "left", tone = "white"
     <Section tone={tone}>
       <Container>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <Tilt className={`w-full ${portrait ? "max-w-64 justify-self-center" : ""} ${side === "right" ? "lg:order-last" : ""}`}>
-            <div
-              className={`relative overflow-hidden shadow-2xl shadow-ink/20 ring-1 ring-ink/10 ${screenshot.corners === "small" ? "rounded-md" : portrait ? "rounded-3xl" : "rounded-2xl"}`}
-              style={{ aspectRatio: `${screenshot.width} / ${screenshot.height}` }}
-            >
-              <Photo
-                src={screenshot.src}
-                alt={screenshot.alt}
-                sizes={portrait ? sizes2x([null, "256px"]) : sizes2x(["(min-width: 1024px)", "600px"], [null, "100vw"])}
-                quality={90}
-                className="object-cover"
-              />
-            </div>
-          </Tilt>
+          <div data-reveal="image" className={`w-full ${portrait ? "max-w-64 justify-self-center" : ""} ${side === "right" ? "lg:order-last" : ""}`}>
+            <Tilt>
+              <div
+                className={`relative overflow-hidden shadow-2xl shadow-ink/20 ring-1 ring-ink/10 ${screenshot.corners === "small" ? "rounded-md" : portrait ? "rounded-3xl" : "rounded-2xl"}`}
+                style={{ aspectRatio: `${screenshot.width} / ${screenshot.height}` }}
+              >
+                <Photo
+                  src={screenshot.src}
+                  alt={screenshot.alt}
+                  sizes={portrait ? sizes2x([null, "256px"]) : sizes2x(["(min-width: 1024px)", "600px"], [null, "100vw"])}
+                  quality={90}
+                  className="object-cover"
+                />
+              </div>
+            </Tilt>
+          </div>
 
           <div className="max-w-lg">
-            <h2 className={text.sectionHeading}>{product.name}</h2>
-            <p className={`mt-4 ${text.body}`}>{product.summary}</p>
-            <ul className="mt-6 flex flex-col gap-4">
+            <h2 data-reveal className={text.sectionHeading}>{product.name}</h2>
+            <p data-reveal className={`mt-4 ${text.body}`}>{product.summary}</p>
+            <ul data-reveal className="mt-6 flex flex-col gap-4">
               {product.features.map(({ text: feature, icon: FeatureIcon = Check }) => (
                 <li key={feature} className={`flex gap-4 ${text.body}`}>
                   <FeatureIcon className="mt-0.5 shrink-0" />

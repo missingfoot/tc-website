@@ -5,6 +5,7 @@ import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import Container from "@/components/ui/Container";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 /** Photo cards with a heading and a button: side by side on desktop, stacked on mobile. */
 type PromoCardsProps = {
@@ -23,7 +24,7 @@ export default function PromoCards({ cards, tone = "white", mobileShape = "short
       <Container>
         <ul className="grid gap-8 lg:grid-cols-2">
           {cards.map((card) => (
-            <li key={card.heading}>
+            <li key={card.heading} data-reveal className="group/card">
               <PromoCardItem card={card} shape={mobileShapes[mobileShape]} />
             </li>
           ))}
@@ -36,14 +37,16 @@ export default function PromoCards({ cards, tone = "white", mobileShape = "short
 function PromoCardItem({ card, shape }: { card: PromoCard; shape: string }) {
   return (
     <article className={`relative isolate flex ${shape} flex-col justify-between overflow-hidden rounded-2xl bg-ink p-8 lg:aspect-[576/415] lg:p-10`}>
-      <Photo
-        src={card.image.src}
-        alt={card.image.alt}
-        sizes={sizes2x(["(min-width: 1024px)", "50vw"], [null, "100vw"])}
-        quality={90}
-        className="-z-10 object-cover"
-        style={{ objectPosition: card.image.position ?? "center" }}
-      />
+      <div className={`-z-10 ${hoverZoom}`}>
+        <Photo
+          src={card.image.src}
+          alt={card.image.alt}
+          sizes={sizes2x(["(min-width: 1024px)", "50vw"], [null, "100vw"])}
+          quality={90}
+          className="object-cover"
+          style={{ objectPosition: card.image.position ?? "center" }}
+        />
+      </div>
       {/* Black gradient behind the heading, clear through the middle so the photo keeps its
           brightness, with a light lift at the bottom for the button */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/65 via-black/10 via-50% to-black/30" />

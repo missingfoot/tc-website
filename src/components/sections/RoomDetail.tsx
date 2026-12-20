@@ -37,7 +37,7 @@ const aboutSizes = sizes2x(["(min-width: 1024px)", "45rem"], [null, "100vw"]);
 /** A titled block of copy in the room page's main column. */
 function Block({ heading, children }: { heading: string; children: ReactNode }) {
   return (
-    <section>
+    <section data-reveal>
       <h2 className={text.subheading}>{heading}</h2>
       <div className="mt-6">{children}</div>
     </section>

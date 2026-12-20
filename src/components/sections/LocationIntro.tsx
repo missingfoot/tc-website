@@ -25,12 +25,12 @@ export default function LocationIntro({ name, subtitle, features, children, acti
   return (
     <Section tone={tone} raised={raised}>
       <Container>
-        <h1 className="text-4xl font-bold leading-heading text-ink lg:text-6xl">{name}</h1>
-        {subtitle && <p className="mt-3 text-base text-stone">{subtitle}</p>}
+        <h1 data-reveal className="text-4xl font-bold leading-heading text-ink lg:text-6xl">{name}</h1>
+        {subtitle && <p data-reveal className="mt-3 text-base text-stone">{subtitle}</p>}
 
         {/* Feature rows beside the intro text on desktop */}
         <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-28">
-          <ul className="flex flex-col gap-8">
+          <ul data-reveal className="flex flex-col gap-8">
             {features.map(({ icon: FeatureIcon, label }) => (
               <li key={label} className="flex items-center gap-5">
                 <FeatureIcon className="text-ink" />
@@ -39,7 +39,7 @@ export default function LocationIntro({ name, subtitle, features, children, acti
             ))}
           </ul>
 
-          <div className="flex max-w-lg flex-col items-start gap-8">
+          <div data-reveal className="flex max-w-lg flex-col items-start gap-8">
             <div className={`flex flex-col gap-5 ${text.body}`}>{typeof children === "string" ? <p>{children}</p> : children}</div>
             {action}
           </div>

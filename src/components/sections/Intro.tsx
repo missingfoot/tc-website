@@ -27,21 +27,24 @@ type IntroProps = {
 /** Introductory heading, body text and an optional button. */
 export default function Intro({ heading, children, cta, action, layout = "split", raised = false, tone = "white" }: IntroProps) {
   const body = (
-    <div className={`flex flex-col gap-5 ${text.body}`}>{typeof children === "string" ? <p>{children}</p> : children}</div>
+    <div data-reveal className={`flex flex-col gap-5 ${text.body}`}>{typeof children === "string" ? <p>{children}</p> : children}</div>
   );
-  const button =
-    action ??
-    (cta && (
-      <Button href={cta.href} arrow>
-        {cta.label}
-      </Button>
-    ));
+  const button = (action || cta) && (
+    <div data-reveal>
+      {action ??
+        (cta && (
+          <Button href={cta.href} arrow>
+            {cta.label}
+          </Button>
+        ))}
+    </div>
+  );
 
   if (layout === "stacked") {
     return (
       <Section tone={tone} raised={raised}>
         <Container className="flex flex-col items-start gap-8 text-left lg:items-center lg:text-center">
-          <h2 className="max-w-4xl text-3xl font-bold leading-heading text-ink lg:text-5xl">{heading}</h2>
+          <h2 data-reveal className="max-w-4xl text-3xl font-bold leading-heading text-ink lg:text-5xl">{heading}</h2>
           <div className="max-w-2xl">{body}</div>
           {button}
         </Container>
@@ -52,7 +55,7 @@ export default function Intro({ heading, children, cta, action, layout = "split"
   return (
     <Section tone={tone} raised={raised}>
       <Container className="grid gap-10 lg:grid-cols-[1fr_509px] lg:gap-28">
-        <h2 className="text-3xl font-bold leading-heading text-ink lg:text-right lg:text-5xl xl:text-6xl">{heading}</h2>
+        <h2 data-reveal className="text-3xl font-bold leading-heading text-ink lg:text-right lg:text-5xl xl:text-6xl">{heading}</h2>
         <div className="flex max-w-lg flex-col items-start gap-8 lg:pt-4">
           {body}
           {button}

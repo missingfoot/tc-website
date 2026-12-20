@@ -5,7 +5,7 @@ import Photo from "@/components/ui/Photo";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { Download } from "@/components/icons";
-import { pressable, text } from "@/lib/styles";
+import { hoverZoom, pressable, text } from "@/lib/styles";
 
 export type LogoAsset = {
   name: string;
@@ -38,10 +38,10 @@ export default function MediaKit({ heading, intro, logos, photoGroups, tone = "c
       <Container>
         <SectionIntro heading={heading} intro={intro} />
 
-        <h3 className={`mt-12 lg:mt-16 ${text.subheading}`}>Logos</h3>
+        <h3 data-reveal className={`mt-12 lg:mt-16 ${text.subheading}`}>Logos</h3>
         <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {logos.map((logo) => (
-            <li key={logo.file} className="overflow-hidden rounded-2xl bg-white">
+            <li key={logo.file} data-reveal className="overflow-hidden rounded-2xl bg-white">
               <div className={`flex aspect-[3/2] items-center justify-center p-6 ${logo.dark ? "bg-ink" : "bg-white"}`}>
                 <Image src={`${logo.file}.svg`} alt={logo.name} width={300} height={150} unoptimized className="max-h-full w-auto max-w-full" />
               </div>
@@ -61,18 +61,18 @@ export default function MediaKit({ heading, intro, logos, photoGroups, tone = "c
           ))}
         </ul>
 
-        <h3 className={`mt-14 lg:mt-20 ${text.subheading}`}>Photos</h3>
+        <h3 data-reveal className={`mt-14 lg:mt-20 ${text.subheading}`}>Photos</h3>
         <div className="mt-6 flex flex-col gap-10">
           {photoGroups.map((group) => (
             <section key={group.heading} aria-label={group.heading}>
-              <h4 className="font-bold text-ink">{group.heading}</h4>
+              <h4 data-reveal className="font-bold text-ink">{group.heading}</h4>
               <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">
                 {group.photos.map((photo) => (
-                  <li key={photo.src}>
-                    <a href={photo.src} download className={`group block ${pressable}`}>
+                  <li key={photo.src} data-reveal>
+                    <a href={photo.src} download className={`group/card block ${pressable}`}>
                       <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-ink/10">
                         {/* The zoom is on a wrapper so its transition doesn't replace the photo's fade */}
-                        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+                        <div className={hoverZoom}>
                           <Photo
                             src={photo.src}
                             alt=""

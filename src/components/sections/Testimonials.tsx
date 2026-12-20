@@ -11,6 +11,7 @@ import SectionIntro from "@/components/ui/SectionIntro";
 import VideoModal from "@/components/ui/VideoModal";
 import { Play } from "@/components/icons";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 type TestimonialsProps = {
   /** Section background (default cream). */
@@ -33,20 +34,22 @@ export default function Testimonials({ heading, intro, testimonials, tone = "cre
           getKey={(t, i) => t.name + i}
           label="Resident videos"
           dotLabel={(i, n) => `Show resident ${i} of ${n}`}
-          slideClassName="relative aspect-square overflow-hidden rounded-2xl bg-ink/10"
+          slideClassName="group/card relative aspect-square overflow-hidden rounded-2xl bg-ink/10"
           renderItem={(t) => (
             <>
-              <Photo
-                src={t.image.src}
-                alt={t.image.alt}
-                draggable={false}
-                sizes={sizes2x([null, "300px"])}
-                quality={90}
-                className="object-cover"
-                style={{ objectPosition: t.image.position ?? "center" }}
-              />
+              <div className={hoverZoom}>
+                <Photo
+                  src={t.image.src}
+                  alt={t.image.alt}
+                  draggable={false}
+                  sizes={sizes2x([null, "300px"])}
+                  quality={90}
+                  className="object-cover"
+                  style={{ objectPosition: t.image.position ?? "center" }}
+                />
+              </div>
               <Button variant="white" onClick={() => setPlaying(t)} className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <Play className="shrink-0" />
+                <Play className="shrink-0 transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
                 Meet {t.name}
               </Button>
             </>

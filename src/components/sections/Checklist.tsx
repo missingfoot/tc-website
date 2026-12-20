@@ -31,7 +31,7 @@ export default function Checklist({ heading, intro, items, tone = "white", numbe
           }`}
         >
           {items.map(({ icon: ItemIcon, ...item }, i) => (
-            <li key={item.title} className={numbered ? "flex flex-col items-center gap-4 text-center" : "flex gap-6"}>
+            <li key={item.title} data-reveal className={numbered ? "flex flex-col items-center gap-4 text-center" : "flex gap-6"}>
               {numbered ? (
                 <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">
                   {i + 1}

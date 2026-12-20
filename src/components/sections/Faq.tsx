@@ -26,12 +26,12 @@ export default function Faq({ heading, intro, items, outro, cta, tone = "white" 
     <Section tone={tone}>
       <Container>
         <SectionIntro heading={heading} intro={intro} />
-        <div className="mx-auto mt-10 max-w-3xl lg:mt-16">
+        <div data-reveal className="mx-auto mt-10 max-w-3xl lg:mt-16">
           <FaqAccordion items={items} tone={tone} />
         </div>
 
         {(outro || cta) && (
-          <div className="mx-auto mt-12 flex max-w-3xl flex-col items-start gap-8 lg:items-center lg:text-center">
+          <div data-reveal className="mx-auto mt-12 flex max-w-3xl flex-col items-start gap-8 lg:items-center lg:text-center">
             {outro && <p className={text.body}>{outro}</p>}
             {cta && (
               <Button href={cta.href} variant="dark" arrow className="w-full justify-center lg:w-auto">

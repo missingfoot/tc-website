@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 type PerkCardsProps = {
   /** Section background (default cream). */
@@ -29,9 +30,11 @@ export default function PerkCards({ heading, intro, perks, tone = "cream" }: Per
           label="Member perks"
           dotLabel={(i, n) => `Show perk ${i} of ${n}`}
           renderItem={(p) => (
-            <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
-              <div className="relative aspect-[5/3]">
-                <Photo src={p.image} alt="" draggable={false} sizes={sizes2x([null, "300px"])} quality={90} className="object-cover" />
+            <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+              <div className="relative aspect-[5/3] overflow-hidden">
+                <div className={hoverZoom}>
+                  <Photo src={p.image} alt="" draggable={false} sizes={sizes2x([null, "300px"])} quality={90} className="object-cover" />
+                </div>
                 {p.logo && (
                   <Image src={p.logo} alt="" width={64} height={64} draggable={false} className="absolute right-4 bottom-4 size-16 rounded-xl" />
                 )}

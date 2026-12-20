@@ -11,8 +11,8 @@ type SectionIntroProps = {
 export default function SectionIntro({ heading, intro, centered = false }: SectionIntroProps) {
   return (
     <div className={`flex flex-col ${centered ? "items-center text-center" : "items-start text-left lg:items-center lg:text-center"}`}>
-      <h2 className={text.sectionHeading}>{heading}</h2>
-      {intro && <p className={`mt-8 max-w-3xl ${text.body}`}>{intro}</p>}
+      <h2 data-reveal className={text.sectionHeading}>{heading}</h2>
+      {intro && <p data-reveal className={`mt-8 max-w-3xl ${text.body}`}>{intro}</p>}
     </div>
   );
 }

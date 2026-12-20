@@ -6,6 +6,7 @@ import Container from "@/components/ui/Container";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 type LinkCardsProps = {
   /** Section background (default white). */
@@ -39,17 +40,19 @@ export default function LinkCards({ heading, intro, cards, cardStyle = "dark", i
         {heading && <SectionIntro heading={heading} intro={intro} />}
         <ul className={`grid gap-8 ${three ? "lg:grid-cols-3" : "lg:grid-cols-2"} ${heading ? "mt-10 lg:mt-16" : ""}`}>
           {cards.map((card) => (
-            <li key={card.title}>
+            <li key={card.title} data-reveal className="group/card">
               <article className={`flex h-full flex-col overflow-hidden rounded-2xl ${t.card}`}>
                 <div className={`relative ${imageShape === "tall" ? "aspect-5/4" : "aspect-video"}`}>
-                  <Photo
-                    src={card.image.src}
-                    alt={card.image.alt}
-                    sizes={sizes2x(["(min-width: 1024px)", "50vw"], [null, "100vw"])}
-                    quality={90}
-                    className="object-cover"
-                    style={{ objectPosition: card.image.position ?? "center" }}
-                  />
+                  <div className={hoverZoom}>
+                    <Photo
+                      src={card.image.src}
+                      alt={card.image.alt}
+                      sizes={sizes2x(["(min-width: 1024px)", "50vw"], [null, "100vw"])}
+                      quality={90}
+                      className="object-cover"
+                      style={{ objectPosition: card.image.position ?? "center" }}
+                    />
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col items-start p-6 lg:p-8">
                   <h3 className={`font-bold leading-heading ${three ? "text-2xl" : "text-3xl"}`}>{card.title}</h3>
@@ -62,7 +65,7 @@ export default function LinkCards({ heading, intro, cards, cardStyle = "dark", i
             </li>
           ))}
         </ul>
-        {footer && <div className="mt-10 lg:mt-12 lg:text-center">{footer}</div>}
+        {footer && <div data-reveal className="mt-10 lg:mt-12 lg:text-center">{footer}</div>}
       </Container>
     </Section>
   );

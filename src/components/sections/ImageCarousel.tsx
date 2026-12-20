@@ -7,7 +7,7 @@ import Carousel from "@/components/ui/Carousel";
 import Container from "@/components/ui/Container";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
-import { text } from "@/lib/styles";
+import { hoverZoom, text } from "@/lib/styles";
 import { sizes2x } from "@/lib/images";
 
 type ImageCarouselProps = {
@@ -30,12 +30,14 @@ export default function ImageCarousel({ heading, intro, images, footer, tone = "
           items={images}
           getKey={(img) => img.src}
           label={heading}
-          slideClassName="relative aspect-square overflow-hidden rounded-2xl bg-cream"
+          slideClassName="group/card relative aspect-square overflow-hidden rounded-2xl bg-cream"
           renderItem={(img) => (
-            <Photo src={img.src} alt={img.alt} draggable={false} sizes={sizes2x([null, "300px"])} quality={90} className="object-cover" />
+            <div className={hoverZoom}>
+              <Photo src={img.src} alt={img.alt} draggable={false} sizes={sizes2x([null, "300px"])} quality={90} className="object-cover" />
+            </div>
           )}
         />
-        {footer && <p className={`mt-8 text-left lg:text-center ${text.body}`}>{footer}</p>}
+        {footer && <p data-reveal className={`mt-8 text-left lg:text-center ${text.body}`}>{footer}</p>}
       </Container>
     </Section>
   );

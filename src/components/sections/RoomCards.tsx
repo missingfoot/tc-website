@@ -8,6 +8,7 @@ import Pill from "@/components/ui/Pill";
 import Section, { type SectionTone } from "@/components/ui/Section";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { sizes2x } from "@/lib/images";
+import { hoverZoom } from "@/lib/styles";
 
 type RoomCardsProps = {
   /** Section background (default cream). */
@@ -29,14 +30,14 @@ export default function RoomCards({ heading, intro, rooms, ctaLabel = "View Room
       <SectionIntro heading={heading} intro={intro} />
       {lengths.length > 0 && (
         // As wide as the cards below, so it lines up with their edges
-        <div className={`mt-10 w-full ${rooms.length % 3 === 0 ? "" : "mx-auto max-w-4xl"}`}>
+        <div data-reveal className={`mt-10 w-full ${rooms.length % 3 === 0 ? "" : "mx-auto max-w-4xl"}`}>
           <RoomPricingControl lengths={lengths} />
         </div>
       )}
       {/* Three columns for 3, 6…; otherwise two (e.g. 4 cards make a tidy 2 × 2) */}
       <ul className={`mt-12 grid gap-8 md:grid-cols-2 lg:gap-10 ${rooms.length % 3 === 0 ? "lg:grid-cols-3" : "mx-auto max-w-4xl"}`}>
         {rooms.map((room) => (
-          <li key={room.name}>
+          <li key={room.name} data-reveal className="group/card">
             <RoomCard room={room} ctaLabel={ctaLabel} />
           </li>
         ))}
@@ -60,15 +61,17 @@ function RoomCard({ room, ctaLabel }: { room: Room; ctaLabel: string }) {
         // Flush with the card's top edge: the card's own rounding clips it
         <CompactGallery images={room.photos} floorPlan={room.floorPlan} sizes={cardSizes} aspect="aspect-[7/5]" className="" />
       ) : (
-        <div className="relative aspect-[7/5]">
-          <Photo
-            src={room.image.src}
-            alt={room.image.alt}
-            sizes={cardSizes}
-            quality={90}
-            className="object-cover"
-            style={{ objectPosition: room.image.position ?? "center" }}
-          />
+        <div className="relative aspect-[7/5] overflow-hidden">
+          <div className={hoverZoom}>
+            <Photo
+              src={room.image.src}
+              alt={room.image.alt}
+              sizes={cardSizes}
+              quality={90}
+              className="object-cover"
+              style={{ objectPosition: room.image.position ?? "center" }}
+            />
+          </div>
         </div>
       )}
 

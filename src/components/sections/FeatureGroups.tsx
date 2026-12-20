@@ -27,7 +27,7 @@ export default function FeatureGroups({ heading, intro, groups, tone = "white" }
         {/* Several groups sit in two columns; a single group spreads its items over both */}
         <div className={`mx-auto mt-12 grid max-w-3xl items-start gap-x-8 gap-y-10 lg:mt-16 ${single ? "" : "lg:grid-cols-2"}`}>
           {groups.map((group, i) => (
-            <div key={group.label ?? i}>
+            <div key={group.label ?? i} data-reveal>
               {group.label && <h3 className="mb-4 text-sm font-bold text-stone">{group.label}</h3>}
               <FeatureList items={group.items} twoColumn={single} />
             </div>

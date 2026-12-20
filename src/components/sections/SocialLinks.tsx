@@ -29,7 +29,7 @@ export default function SocialLinks({ heading, intro, links, cta, tone = "cream"
       <Container className="flex flex-col items-start lg:items-center">
         <SectionIntro heading={heading} intro={intro} />
 
-        <ul className="mt-10 flex w-full justify-between gap-4 lg:w-auto lg:justify-center">
+        <ul data-reveal className="mt-10 flex w-full justify-between gap-4 lg:w-auto lg:justify-center">
           {links.map(({ platform, label, href }) => {
             const PlatformIcon = PLATFORM_ICONS[platform];
             const external = !href.startsWith("mailto:");
@@ -40,9 +40,9 @@ export default function SocialLinks({ heading, intro, links, cta, tone = "cream"
                   aria-label={label}
                   {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                   // Same hover as the white Button variant
-                  className={`flex size-14 items-center justify-center rounded-xl bg-white text-ink hover:bg-cream-dark ${pressable}`}
+                  className={`group/button flex size-14 items-center justify-center rounded-xl bg-white text-ink hover:bg-cream-dark ${pressable}`}
                 >
-                  <PlatformIcon />
+                  <PlatformIcon className="transition-transform duration-300 ease-smooth motion-safe:group-hover/button:scale-115" />
                 </a>
               </li>
             );
@@ -50,9 +50,11 @@ export default function SocialLinks({ heading, intro, links, cta, tone = "cream"
         </ul>
 
         {cta && (
-          <Button href={cta.href} variant="dark" arrow className="mt-10 w-full justify-center lg:w-auto">
-            {cta.label}
-          </Button>
+          <div data-reveal className="mt-10 w-full lg:w-auto">
+            <Button href={cta.href} variant="dark" arrow className="w-full justify-center lg:w-auto">
+              {cta.label}
+            </Button>
+          </div>
         )}
       </Container>
     </Section>

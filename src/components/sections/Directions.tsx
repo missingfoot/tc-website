@@ -31,7 +31,7 @@ export default function Directions({ heading, intro, modes, mapEmbedUrl, place, 
       <Container>
         <SectionIntro heading={heading} intro={intro} />
         <div className="mt-10 grid gap-8 lg:mt-16 lg:grid-cols-[22.5rem_1fr]">
-          <ul className="flex flex-col gap-2.5">
+          <ul data-reveal className="flex flex-col gap-2.5">
             {modes.map((mode, i) => (
               <li key={mode.label}>
                 <ModeItem mode={mode} expanded={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
@@ -39,7 +39,7 @@ export default function Directions({ heading, intro, modes, mapEmbedUrl, place, 
             ))}
           </ul>
 
-          <div className="relative aspect-square overflow-hidden rounded-2xl bg-cream lg:aspect-auto lg:min-h-160">
+          <div data-reveal className="relative aspect-square overflow-hidden rounded-2xl bg-cream lg:aspect-auto lg:min-h-160">
             <iframe
               src={mapEmbedUrl}
               title={`Map of ${place}`}

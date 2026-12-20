@@ -59,11 +59,13 @@ export default function LabsHero({ title, subtitle, cta }: LabsHeroProps) {
         </div>
 
         <Container className="relative flex h-full flex-col items-start justify-end pb-18 text-left text-white lg:items-center lg:justify-center lg:pt-40 lg:pb-0 lg:text-center">
-          <h1 className="max-w-sm text-5xl font-bold leading-heading tracking-tight lg:max-w-4xl lg:text-7xl">{title}</h1>
-          <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-balance lg:mt-6 lg:max-w-2xl lg:text-xl">{subtitle}</p>
-          <Button href={cta.href} variant="white" className="mt-8">
-            {cta.label}
-          </Button>
+          <h1 className="motion-safe:animate-rise max-w-sm text-5xl font-bold leading-heading tracking-tight lg:max-w-4xl lg:text-7xl">{title}</h1>
+          <p className="motion-safe:animate-rise [--rise-delay:100ms] mt-4 max-w-xl text-lg font-medium leading-snug text-balance lg:mt-6 lg:max-w-2xl lg:text-xl">{subtitle}</p>
+          <div className="mt-8 motion-safe:animate-rise [--rise-delay:200ms]">
+            <Button href={cta.href} variant="white">
+              {cta.label}
+            </Button>
+          </div>
         </Container>
       </section>
     </div>

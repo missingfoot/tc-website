@@ -16,3 +16,10 @@ export const field =
 
 /** Shared interaction feedback for buttons and button-like links: a slight press on click. */
 export const pressable = "transition active:scale-97 motion-reduce:active:scale-100";
+
+/**
+ * Wrapper that slowly zooms the photo inside it (within an overflow-hidden frame) while the nearest
+ * `group/card` ancestor is hovered: mouse only, and off for people who prefer reduced motion. Not on
+ * the photo itself: its transition would replace the photo's fade-in.
+ */
+export const hoverZoom = "absolute inset-0 transition-transform duration-700 ease-smooth motion-safe:group-hover/card:scale-105";

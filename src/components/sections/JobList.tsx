@@ -28,7 +28,7 @@ export default function JobList({ heading, jobs, id, tone = "white" }: JobListPr
         </div>
         <ul className="mx-auto mt-10 flex max-w-3xl flex-col gap-4 lg:mt-16">
           {jobs.map((job) => (
-            <li key={job.slug}>
+            <li key={job.slug} data-reveal>
               <Link href={`/careers/${job.slug}`} className={`group flex h-full items-center gap-4 rounded-2xl p-6 ${cardColours[tone]} ${pressable}`}>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-ink">{job.title}</h3>
@@ -36,12 +36,12 @@ export default function JobList({ heading, jobs, id, tone = "white" }: JobListPr
                     {job.location} · {job.sector}
                   </p>
                 </div>
-                <ArrowRight className="text-ink transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="text-ink transition-transform duration-300 ease-smooth motion-safe:group-hover:translate-x-1" />
               </Link>
             </li>
           ))}
         </ul>
-        <p className={`mt-10 lg:mt-12 lg:text-center ${text.body}`}>
+        <p data-reveal className={`mt-10 lg:mt-12 lg:text-center ${text.body}`}>
           Don’t see the role you’re looking for?{" "}
           <a href={`mailto:${site.email}?subject=Careers`} className="font-medium text-ink underline underline-offset-4">
             We’d still love to hear from you

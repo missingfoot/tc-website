@@ -52,7 +52,7 @@ export default function Hero({ image, imageAlt = "", imagePosition, eyebrow, tit
           fetchPriority="high"
           quality={90}
           speed={parallax}
-          className="object-cover"
+          className="object-cover motion-safe:animate-settle"
           style={{ objectPosition: imagePosition }}
         />
         {wash ? (
@@ -70,17 +70,24 @@ export default function Hero({ image, imageAlt = "", imagePosition, eyebrow, tit
         {!photoOnly && (
           <Container className="relative flex h-full flex-col items-start justify-end pb-18 text-white lg:justify-start lg:pt-48 lg:pb-0">
             <div className="flex max-w-sm flex-col gap-2.5 tracking-tight lg:max-w-2xl">
-              {eyebrow && <p className="text-2xl font-bold leading-tight">{eyebrow}</p>}
-              <h1 className="text-5xl font-bold leading-heading lg:text-6xl">{title}</h1>
-              {subtitle && <p className="max-w-xl text-lg font-medium leading-tight text-balance">{subtitle}</p>}
+              {eyebrow && <p className="motion-safe:animate-rise text-2xl font-bold leading-tight">{eyebrow}</p>}
+              <h1 className="motion-safe:animate-rise [--rise-delay:100ms] text-5xl font-bold leading-heading lg:text-6xl">{title}</h1>
+              {subtitle && <p className="motion-safe:animate-rise [--rise-delay:200ms] max-w-xl text-lg font-medium leading-tight text-balance">{subtitle}</p>}
             </div>
 
-            {video && <VideoButton label={video.label} video={video.url} className="mt-8" />}
-            {action && !video && <div className="mt-8">{action}</div>}
-            {cta && !action && !video && (
-              <Button href={cta.href} arrow className="mt-8">
-                {cta.label}
-              </Button>
+            {(video || action || cta) && (
+              <div className="mt-8 motion-safe:animate-rise [--rise-delay:300ms]">
+                {video ? (
+                  <VideoButton label={video.label} video={video.url} />
+                ) : (
+                  (action ??
+                  (cta && (
+                    <Button href={cta.href} arrow>
+                      {cta.label}
+                    </Button>
+                  )))
+                )}
+              </div>
             )}
           </Container>
         )}
